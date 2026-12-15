@@ -18,9 +18,13 @@ import os
 import re
 import sys
 import time
+import http.cookiejar
+import urllib.parse
 import urllib.request
 
 COUNTRIES = ("JP", "KR", "US")
+PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa"}
+PVL_DATA = "https://publicvpnlist.com/local/api/vpn-data.php?status=all"
 MAX_RISK = 36
 CACHE_TTL = 6 * 3600
 MIRROR_MANIFEST = "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/latest.json"
@@ -199,6 +203,113 @@ def proxy_dict(country, item, purity):
     return proxy
 
 
+def parse_ovpn_text(cfg):
+    remote = re.search(r"^remote\s+(\S+)\s+(\d+)", cfg, re.M)
+    proto = re.search(r"^proto\s+([A-Za-z0-9-]+)", cfg, re.M)
+    cipher = re.search(r"^cipher\s+(\S+)", cfg, re.M)
+    auth = re.search(r"^auth\s+(\S+)", cfg, re.M)
+    data_ciphers = re.search(r"^(?:data-ciphers|ncp-ciphers)\s+(\S+)", cfg, re.M)
+    return {
+        "server": remote.group(1) if remote else None,
+        "port": int(remote.group(2)) if remote else None,
+        "proto": proto.group(1).lower() if proto else None,
+        "cipher": cipher.group(1) if cipher else "AES-128-CBC",
+        "auth": auth.group(1).upper() if auth else "SHA1",
+        "data_ciphers": data_ciphers.group(1).split(":") if data_ciphers else None,
+        "ca": block(cfg, "ca"),
+        "cert": block(cfg, "cert"),
+        "key": block(cfg, "key"),
+        "tls_auth": block(cfg, "tls-auth"),
+        "tls_crypt": block(cfg, "tls-crypt"),
+    }
+
+
+def fetch_pvl():
+    last_exc = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(
+                PVL_DATA,
+                headers={"User-Agent": "Mozilla/5.0",
+                         "X-Requested-With": "XMLHttpRequest"},
+            )
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                return json.loads(resp.read().decode("utf-8", "replace"))
+        except Exception as exc:  # noqa: BLE001 - retry truncated reads
+            last_exc = exc
+    raise last_exc
+
+
+def download_pvl_ovpn(server_id):
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    headers = {"User-Agent": "Mozilla/5.0"}
+    page = f"https://publicvpnlist.com/download/{server_id}/"
+    opener.open(urllib.request.Request(page, headers=headers), timeout=30).read()
+    req = urllib.request.Request(
+        "https://publicvpnlist.com/get_token.php",
+        data=urllib.parse.urlencode({"id": server_id}).encode(),
+        headers={**headers, "X-Requested-With": "XMLHttpRequest",
+                 "Accept": "application/json", "Referer": page},
+    )
+    payload = json.loads(opener.open(req, timeout=30).read().decode("utf-8", "replace"))
+    url = payload.get("url")
+    if not url:
+        raise ValueError("config not available")
+    return opener.open(
+        urllib.request.Request("https://publicvpnlist.com" + url, headers=headers),
+        timeout=30,
+    ).read().decode("utf-8", "replace")
+
+
+def pvl_proxies(country, dataset, cache, limit=15):
+    rows = [row for row in dataset
+            if row.get("country") == PVL_COUNTRIES[country]
+            and row.get("active") and row.get("proto") == "tcp" and row.get("ip")]
+    rows.sort(key=lambda row: -(row.get("checkerMeasuredThroughputMbps") or 0))
+    seen, pool = set(), []
+    for row in rows:
+        if row["ip"] in seen:
+            continue
+        seen.add(row["ip"])
+        pool.append(row)
+        if len(pool) >= 60:
+            break
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+        results = dict(executor.map(lambda ip: check_purity(ip, cache),
+                                    [row["ip"] for row in pool]))
+    pure = [(results[row["ip"]]["risk"],
+             -(row.get("checkerMeasuredThroughputMbps") or 0), row)
+            for row in pool if results.get(row["ip"])]
+    pure.sort(key=lambda entry: (entry[0], entry[1]))
+    out = []
+    for risk, neg_speed, row in pure:
+        if len(out) >= limit:
+            break
+        try:
+            parsed = parse_ovpn_text(download_pvl_ovpn(row["id"]))
+        except Exception:  # noqa: BLE001 - skip unavailable configs
+            continue
+        if parsed["server"] != row["ip"] or not parsed["ca"]:
+            continue
+        if not (parsed["proto"] or "").startswith("tcp"):
+            continue
+        item = {"parsed": parsed, "ip": row["ip"], "host": f"pvl{row['id']}",
+                "score": int((row.get("checkerMeasuredThroughputMbps") or 0) * 1000)}
+        proxy = proxy_dict(country, item, {"risk": risk})
+        if parsed["data_ciphers"]:
+            proxy["data-ciphers"] = parsed["data_ciphers"]
+        if parsed["tls_auth"]:
+            proxy["tls-auth"] = parsed["tls_auth"]
+        if parsed["tls_crypt"]:
+            proxy["tls-crypt"] = parsed["tls_crypt"]
+        if parsed["cert"]:
+            proxy.pop("username", None)
+            proxy.pop("password", None)
+        out.append((risk, neg_speed, proxy))
+    return out
+
+
 def dump_provider(path, proxies, meta):
     try:
         import yaml
@@ -241,6 +352,13 @@ def main():
     if not rows:
         raise SystemExit("empty VPN Gate list; keeping previous provider files")
 
+    try:
+        pvl_dataset = fetch_pvl()
+        print(f"publicvpnlist rows={len(pvl_dataset)}")
+    except Exception as exc:  # noqa: BLE001 - second source is best-effort
+        print(f"publicvpnlist failed ({exc}); VPN Gate only", file=sys.stderr)
+        pvl_dataset = []
+
     generated_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     status = {"generated_at": generated_at, "source": source,
               "source_fetched_at": fetched_at, "max_risk": MAX_RISK, "countries": {}}
@@ -255,7 +373,16 @@ def main():
         for item in pool:
             purity = results.get(item["ip"])
             if purity:
-                pure.append((purity["risk"], -item["score"], proxy_dict(country, item, purity)))
+                pure.append((purity["risk"], -item["speed"], proxy_dict(country, item, purity)))
+        if pvl_dataset:
+            try:
+                extra = pvl_proxies(country, pvl_dataset, cache)
+                known_ips = {entry[2]["server"] for entry in pure}
+                pure.extend(entry for entry in extra
+                            if entry[2]["server"] not in known_ips)
+                print(f"{country}: publicvpnlist pure={len(extra)}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"{country}: publicvpnlist failed ({exc})", file=sys.stderr)
         pure.sort(key=lambda entry: (entry[0], entry[1]))
         proxies = [entry[2] for entry in pure[: args.max_per_country]]
         path = os.path.join(args.out_dir, f"{country.lower()}.yaml")
