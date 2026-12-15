@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-15T14:11:52Z",
+  "source": "github-mirror",
+  "source_fetched_at": "2026-12-15T13:59:53.835Z",
+  "max_risk": 36,
+  "countries": {
+    "JP": {
+      "candidates": 33,
+      "pure": 11,
+      "published": 11,
+      "kept_previous": false,
+      "risks": [
+        2,
+        3,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        36,
+        36
+      ]
+    },
+    "KR": {
+      "candidates": 33,
+      "pure": 16,
+      "published": 16,
+      "kept_previous": false,
+      "risks": [
+        4,
+        6,
+        6,
+        14,
+        28,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "US": {
+      "candidates": 2,
+      "pure": 1,
+      "published": 1,
+      "kept_previous": false,
+      "risks": [
+        36
+      ]
+    }
+  }
+}
