@@ -1,0 +1,7 @@
+name = "home-ip-autoupdate"
+main = "worker.js"
+compatibility_date = "2026-07-08"
+workers_dev = true
+
+# SUB_TOKEN is set as a secret, never committed:
+#   wrangler secret put SUB_TOKEN
