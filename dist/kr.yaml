@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=KR nodes=16 source=github-mirror generated_at=2026-12-15T14:11:52Z
+# Auto-generated pure residential pool. country=KR nodes=16 source=github-mirror generated_at=2026-12-15T14:18:35Z
 proxies:
 - name: KR纯净96-vpn124788148-1f27
   type: openvpn
