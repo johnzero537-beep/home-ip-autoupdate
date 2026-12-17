@@ -12,9 +12,12 @@ import urllib.parse
 import yaml
 
 COUNTRIES = (
-    ("JP", "落地-日本"),
     ("KR", "落地-韩国"),
     ("US", "落地-美国"),
+    ("JP", "落地-日本"),
+    ("RU", "落地-俄罗斯"),
+    ("GB", "落地-英国"),
+    ("FR", "落地-法国"),
 )
 
 
@@ -36,7 +39,7 @@ def landing_provider(url, path, prefix, interval, fetch_proxy):
             "enable": True,
             "url": "https://www.gstatic.com/generate_204",
             "expected-status": 204,
-            "interval": 120,
+            "interval": 60,
             "timeout": 20000,
             "lazy": False,
         },
@@ -46,13 +49,16 @@ def landing_provider(url, path, prefix, interval, fetch_proxy):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--current", required=True, help="current finished jp-kr-home.yaml")
-    parser.add_argument("--worker-base", required=True, help="https://home-ip-autoupdate.<sub>.workers.dev")
-    parser.add_argument("--worker-token", required=True)
+    parser.add_argument("--worker-base", help="https://home-ip-autoupdate.<sub>.workers.dev")
+    parser.add_argument("--worker-token")
     parser.add_argument("--github-base", required=True,
                         help="https://raw.githubusercontent.com/<owner>/<repo>/main/dist")
     parser.add_argument("--out", required=True)
     parser.add_argument("--provider-proxy", default="前置组",
                         help="proxy used to fetch landing providers (tests may use DIRECT)")
+    parser.add_argument("--extra-seed", help="extra seed proxies yaml (proxies: [...])")
+    parser.add_argument("--drop-seed", action="append", default=[],
+                        help="seed name substring to drop (dead/unstable, repeatable)")
     args = parser.parse_args()
 
     current = yaml.safe_load(open(args.current, encoding="utf-8"))
@@ -60,24 +66,35 @@ def main():
     seed = []
     seed_by_country = {cc: [] for cc, _ in COUNTRIES}
     for proxy in current["proxies"]:
-        if proxy["type"] != "openvpn":
+        if proxy["type"] != "openvpn" or "Lexington" in proxy["name"] or any(d in proxy["name"] for d in args.drop_seed):
             continue
         item = copy.deepcopy(proxy)
         item["name"] = "已验证-" + item["name"]
         item["dialer-proxy"] = "前置组"
         seed.append(item)
         seed_by_country[item["name"][4:6]].append(item["name"])
+    if args.extra_seed:
+        extra = yaml.safe_load(open(args.extra_seed, encoding="utf-8"))["proxies"]
+        for proxy in extra:
+            if any(d in proxy["name"] for d in args.drop_seed):
+                continue
+            item = copy.deepcopy(proxy)
+            item["name"] = "已验证-" + item["name"]
+            item["dialer-proxy"] = "前置组"
+            seed.append(item)
+            seed_by_country[item["name"][4:6]].append(item["name"])
 
     providers = {"airport": copy.deepcopy(current["proxy-providers"]["airport"])}
     providers["airport"]["interval"] = 3600
-    worker_base = args.worker_base.rstrip("/")
+    worker_base = args.worker_base.rstrip("/") if args.worker_base else None
     github_base = args.github_base.rstrip("/")
     for cc, _ in COUNTRIES:
-        token = urllib.parse.quote(args.worker_token, safe="")
-        providers[f"worker-{cc.lower()}"] = landing_provider(
-            f"{worker_base}/sub?cc={cc}&n=30&token={token}",
-            f"./worker-{cc.lower()}.yaml", "W-", 1800, args.provider_proxy,
-        )
+        if worker_base:
+            token = urllib.parse.quote(args.worker_token or "", safe="")
+            providers[f"worker-{cc.lower()}"] = landing_provider(
+                f"{worker_base}/sub?cc={cc}&n=30&token={token}",
+                f"./worker-{cc.lower()}.yaml", "W-", 1800, args.provider_proxy,
+            )
         providers[f"github-{cc.lower()}"] = landing_provider(
             f"{github_base}/{cc.lower()}.yaml",
             f"./github-{cc.lower()}.yaml", "G-", 3600, args.provider_proxy,
@@ -90,7 +107,7 @@ def main():
         "use": ["airport"],
         "url": "https://www.gstatic.com/generate_204",
         "expected-status": 204,
-        "interval": 120,
+        "interval": 60,
         "timeout": 10000,
         "tolerance": 80,
         "lazy": False,
@@ -98,13 +115,15 @@ def main():
     for cc, group_name in COUNTRIES:
         groups.append({
             "name": group_name,
-            "type": "fallback",
+            "type": "url-test",
             "proxies": seed_by_country[cc],
-            "use": [f"worker-{cc.lower()}", f"github-{cc.lower()}"],
+            "use": ([f"worker-{cc.lower()}"] if worker_base else [])
+            + [f"github-{cc.lower()}"],
             "url": "https://www.gstatic.com/generate_204",
             "expected-status": 204,
-            "interval": 120,
+            "interval": 60,
             "timeout": 20000,
+            "tolerance": 300,
             "lazy": False,
         })
     groups.append({
@@ -135,7 +154,7 @@ def main():
     with os.fdopen(fd, "w", encoding="utf-8") as handle:
         handle.write(
             "# 双数据源自动更新家宽配置：只导入一次。\n"
-            "# 前置机场每小时更新；落地日本/韩国/美国由 Cloudflare Worker（30分钟）\n"
+            "# 前置机场每小时更新；落地韩国/美国/日本/俄罗斯/英国/法国由\n"
             "# 与 GitHub Actions（每小时）双源自动补充纯净家庭 IP 节点。\n"
         )
         yaml.safe_dump(cfg, handle, allow_unicode=True, sort_keys=False, width=1000)
