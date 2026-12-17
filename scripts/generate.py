@@ -25,6 +25,14 @@ import urllib.request
 COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR")
 PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa",
                  "RU": "russia", "GB": "uk", "FR": "france"}
+# Misc pool: tail countries with only 1-3 pure residential nodes each,
+# combined into one url-test group (exit country varies). Netherlands
+# (3 pure) is folded in here instead of its own thin group.
+MISC_COUNTRIES = {"BG": "bulgaria", "CR": "costa-rica", "ES": "spain",
+                  "HU": "hungary", "IE": "ireland", "PT": "portugal",
+                  "IN": "india", "PH": "philippines", "ZA": "south-africa",
+                  "EG": "egypt", "NL": "netherlands"}
+PVL_COUNTRIES.update(MISC_COUNTRIES)
 PVL_DATA = "https://publicvpnlist.com/local/api/vpn-data.php?status=all"
 MAX_RISK = 36
 CACHE_TTL = 6 * 3600
@@ -436,6 +444,35 @@ def main():
         }
         print(f"{country}: candidates={len(pool)} pure={len(pure)} "
               f"published={len(proxies) if written else 0} kept_previous={not written}")
+
+    # Misc combined pool from tail countries.
+    misc = []
+    if pvl_dataset:
+        for cc in MISC_COUNTRIES:
+            try:
+                extra = pvl_proxies(cc, pvl_dataset, cache, limit=3)
+                known = {entry[2]["server"] for entry in misc}
+                misc.extend(e for e in extra if e[2]["server"] not in known)
+                print(f"MISC {cc}: pure={len(extra)}")
+            except Exception as exc:  # noqa: BLE001
+                print(f"MISC {cc}: failed ({exc})", file=sys.stderr)
+    misc.sort(key=lambda entry: (entry[0], entry[1]))
+    misc_proxies = [entry[2] for entry in misc[:20]]
+    misc_written = False
+    if misc_proxies:
+        dump_provider(os.path.join(args.out_dir, "misc.yaml"), misc_proxies,
+                      {"country": "MISC", "source": source,
+                       "generated_at": generated_at})
+        misc_written = True
+        any_written = True
+    status["countries"]["MISC"] = {
+        "candidates": len(MISC_COUNTRIES), "pure": len(misc),
+        "published": len(misc_proxies) if misc_written else 0,
+        "kept_previous": not misc_written,
+        "risks": [entry[0] for entry in misc[:20]],
+        "members": sorted({entry[2]["name"][:2] for entry in misc}),
+    }
+    print(f"MISC: pure={len(misc)} published={len(misc_proxies) if misc_written else 0} kept_previous={not misc_written}")
 
     with open(args.cache, "w", encoding="utf-8") as handle:
         json.dump(cache, handle)
