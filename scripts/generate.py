@@ -22,11 +22,21 @@ import http.cookiejar
 import urllib.parse
 import urllib.request
 
-COUNTRIES = ("JP", "KR", "US")
-PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa"}
+COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR")
+PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa",
+                 "RU": "russia", "GB": "uk", "FR": "france"}
 PVL_DATA = "https://publicvpnlist.com/local/api/vpn-data.php?status=all"
 MAX_RISK = 36
 CACHE_TTL = 6 * 3600
+# Stability gate (King: keep only stable nodes, prune the rest):
+# VPN Gate candidates need >=10 Mbps advertised speed and ping <=200ms;
+# PublicVPNList candidates need >=1 Mbps measured throughput, tunnel RTT
+# <=500ms and a successful check within the last 72 hours.
+VG_MIN_SPEED = 10_000_000
+VG_MAX_PING = 200
+PVL_MIN_MBPS = 1.0
+PVL_MAX_RTT_MS = 500
+PVL_MAX_AGE_H = 72
 MIRROR_MANIFEST = "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/latest.json"
 OFFICIAL_CSV = "https://www.vpngate.net/api/iphone/"
 
@@ -130,6 +140,15 @@ def candidates(rows, country):
             speed = int(row.get("Speed") or 0)
         except ValueError:
             speed = 0
+        # Stability gate: drop slow / high-ping volunteers outright.
+        if speed < VG_MIN_SPEED:
+            continue
+        try:
+            ping = int(row.get("Ping") or 0)
+        except ValueError:
+            ping = 0
+        if ping > VG_MAX_PING:
+            continue
         out.append({"row": row, "parsed": parsed, "ip": ip, "host": host,
                     "score": score, "speed": speed})
     out.sort(key=lambda item: (-item["score"], -item["speed"]))
@@ -262,10 +281,26 @@ def download_pvl_ovpn(server_id):
     ).read().decode("utf-8", "replace")
 
 
+def pvl_stable(row):
+    """Stability gate for PublicVPNList rows: measured speed, RTT, recency."""
+    if (row.get("checkerMeasuredThroughputMbps") or 0) < PVL_MIN_MBPS:
+        return False
+    rtt = row.get("checkerMeasuredTunnelRttMs")
+    if rtt is not None and rtt > PVL_MAX_RTT_MS:
+        return False
+    last = row.get("lastSuccessAt") or ""
+    try:
+        ts = time.mktime(time.strptime(last, "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    except (ValueError, OverflowError):
+        return False
+    return time.time() - ts <= PVL_MAX_AGE_H * 3600
+
+
 def pvl_proxies(country, dataset, cache, limit=15):
     rows = [row for row in dataset
             if row.get("country") == PVL_COUNTRIES[country]
-            and row.get("active") and row.get("proto") == "tcp" and row.get("ip")]
+            and row.get("active") and row.get("proto") == "tcp" and row.get("ip")
+            and pvl_stable(row)]
     rows.sort(key=lambda row: -(row.get("checkerMeasuredThroughputMbps") or 0))
     seen, pool = set(), []
     for row in rows:
@@ -332,7 +367,7 @@ def main():
     parser.add_argument("--out-dir", default="dist")
     parser.add_argument("--cache", default=".purity-cache.json")
     parser.add_argument("--csv", help="local VPN Gate CSV snapshot instead of fetching")
-    parser.add_argument("--max-per-country", type=int, default=30)
+    parser.add_argument("--max-per-country", type=int, default=20)
     args = parser.parse_args()
 
     os.makedirs(args.out_dir, exist_ok=True)
