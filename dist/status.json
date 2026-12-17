@@ -1,47 +1,51 @@
 {
-  "generated_at": "2026-12-17T09:56:13Z",
+  "generated_at": "2026-12-17T10:52:28Z",
   "source": "github-mirror",
-  "source_fetched_at": "2026-12-17T09:29:48.756Z",
+  "source_fetched_at": "2026-12-17T10:29:53.019Z",
   "max_risk": 36,
   "countries": {
     "JP": {
-      "candidates": 21,
-      "pure": 17,
-      "published": 17,
+      "candidates": 20,
+      "pure": 22,
+      "published": 20,
       "kept_previous": false,
       "risks": [
         1,
-        2,
+        1,
+        1,
         2,
         3,
         8,
         8,
+        8,
         9,
         9,
-        10,
         28,
         28,
         28,
         28,
         28,
+        36,
+        36,
         36,
         36,
         36
       ]
     },
     "KR": {
-      "candidates": 35,
-      "pure": 24,
+      "candidates": 34,
+      "pure": 26,
       "published": 20,
       "kept_previous": false,
       "risks": [
+        4,
         6,
         6,
+        6,
         14,
         14,
         14,
-        20,
-        20,
+        14,
         28,
         28,
         28,
@@ -52,41 +56,43 @@
         28,
         28,
         28,
-        36,
-        36,
-        36
+        28,
+        28
       ]
     },
     "US": {
-      "candidates": 4,
+      "candidates": 1,
       "pure": 4,
       "published": 4,
       "kept_previous": false,
       "risks": [
         5,
+        22,
         28,
-        36,
         36
       ]
     },
     "RU": {
-      "candidates": 3,
-      "pure": 4,
-      "published": 4,
+      "candidates": 7,
+      "pure": 6,
+      "published": 6,
       "kept_previous": false,
       "risks": [
         7,
-        7,
+        8,
+        28,
+        28,
         28,
         36
       ]
     },
     "GB": {
       "candidates": 0,
-      "pure": 1,
-      "published": 1,
+      "pure": 2,
+      "published": 2,
       "kept_previous": false,
       "risks": [
+        28,
         28
       ]
     },
@@ -102,16 +108,14 @@
     },
     "MISC": {
       "candidates": 11,
-      "pure": 2,
-      "published": 2,
+      "pure": 1,
+      "published": 1,
       "kept_previous": false,
       "risks": [
-        8,
         28
       ],
       "members": [
-        "EG",
-        "NL"
+        "BG"
       ]
     }
   }
