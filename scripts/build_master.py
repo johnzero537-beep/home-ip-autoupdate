@@ -18,6 +18,7 @@ COUNTRIES = (
     ("RU", "落地-俄罗斯"),
     ("GB", "落地-英国"),
     ("FR", "落地-法国"),
+    ("MISC", "落地-其他国家合集"),
 )
 
 
@@ -89,7 +90,7 @@ def main():
     worker_base = args.worker_base.rstrip("/") if args.worker_base else None
     github_base = args.github_base.rstrip("/")
     for cc, _ in COUNTRIES:
-        if worker_base:
+        if worker_base and cc != "MISC":
             token = urllib.parse.quote(args.worker_token or "", safe="")
             providers[f"worker-{cc.lower()}"] = landing_provider(
                 f"{worker_base}/sub?cc={cc}&n=30&token={token}",
@@ -117,7 +118,7 @@ def main():
             "name": group_name,
             "type": "url-test",
             "proxies": seed_by_country[cc],
-            "use": ([f"worker-{cc.lower()}"] if worker_base else [])
+            "use": ([f"worker-{cc.lower()}"] if worker_base and cc != "MISC" else [])
             + [f"github-{cc.lower()}"],
             "url": "https://www.gstatic.com/generate_204",
             "expected-status": 204,
@@ -154,7 +155,7 @@ def main():
     with os.fdopen(fd, "w", encoding="utf-8") as handle:
         handle.write(
             "# 双数据源自动更新家宽配置：只导入一次。\n"
-            "# 前置机场每小时更新；落地韩国/美国/日本/俄罗斯/英国/法国由\n"
+            "# 前置机场每小时更新；落地韩国/美国/日本/俄罗斯/英国/法国/其他国家合集由\n"
             "# 与 GitHub Actions（每小时）双源自动补充纯净家庭 IP 节点。\n"
         )
         yaml.safe_dump(cfg, handle, allow_unicode=True, sort_keys=False, width=1000)
