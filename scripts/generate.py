@@ -22,17 +22,29 @@ import http.cookiejar
 import urllib.parse
 import urllib.request
 
-COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR")
+COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR", "TH")
 PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa",
-                 "RU": "russia", "GB": "uk", "FR": "france"}
+                 "RU": "russia", "GB": "uk", "FR": "france",
+                 "TH": "thailand"}
 # Misc pool: tail countries with only 1-3 pure residential nodes each,
 # combined into one url-test group (exit country varies). Netherlands
 # (3 pure) is folded in here instead of its own thin group.
 MISC_COUNTRIES = {"BG": "bulgaria", "CR": "costa-rica", "ES": "spain",
                   "HU": "hungary", "IE": "ireland", "PT": "portugal",
-                  "IN": "india", "PH": "philippines", "ZA": "south-africa",
+                  "IN": "india", "ZA": "south-africa",
                   "EG": "egypt", "NL": "netherlands"}
 PVL_COUNTRIES.update(MISC_COUNTRIES)
+# Southeast Asia misc pool: TH has its own pool above (>=3 pure); the
+# rest are too thin for single-country groups (2026-12-18 scan: PH 1
+# pure IP but config gone, VN 0 pure, ID/MY/SG/KH/MM no active TCP,
+# LA/BN absent from PublicVPNList), so they share one url-test group
+# whose exit country varies. PH moved here from MISC to avoid dupes.
+# PVL keys verified against the dataset except laos/brunei (no rows
+# yet; harmless until the source adds them).
+SEA_COUNTRIES = {"VN": "vietnam", "PH": "philippines", "ID": "indonesia",
+                 "MY": "malaysia", "SG": "singapore", "KH": "cambodia",
+                 "MM": "myanmar", "LA": "laos", "BN": "brunei"}
+PVL_COUNTRIES.update(SEA_COUNTRIES)
 PVL_DATA = "https://publicvpnlist.com/local/api/vpn-data.php?status=all"
 MAX_RISK = 36
 CACHE_TTL = 6 * 3600
@@ -473,6 +485,47 @@ def main():
         "members": sorted({entry[2]["name"][:2] for entry in misc}),
     }
     print(f"MISC: pure={len(misc)} published={len(misc_proxies) if misc_written else 0} kept_previous={not misc_written}")
+
+    # Southeast Asia combined pool (thin countries; exit country varies).
+    # Both sources: VPN Gate volunteers may appear for these countries
+    # even though PublicVPNList currently has almost no active TCP rows.
+    sea = []
+    for cc in SEA_COUNTRIES:
+        entries = []
+        pool = candidates(rows, cc)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+            results = dict(executor.map(lambda ip: check_purity(ip, cache),
+                                        [item["ip"] for item in pool]))
+        for item in pool:
+            purity = results.get(item["ip"])
+            if purity:
+                entries.append((purity["risk"], -item["speed"],
+                                proxy_dict(cc, item, purity)))
+        if pvl_dataset:
+            try:
+                entries.extend(pvl_proxies(cc, pvl_dataset, cache, limit=3))
+            except Exception as exc:  # noqa: BLE001
+                print(f"SEA {cc}: failed ({exc})", file=sys.stderr)
+        known = {entry[2]["server"] for entry in sea}
+        sea.extend(e for e in entries if e[2]["server"] not in known)
+        print(f"SEA {cc}: pure={len(entries)}")
+    sea.sort(key=lambda entry: (entry[0], entry[1]))
+    sea_proxies = [entry[2] for entry in sea[:20]]
+    sea_written = False
+    if sea_proxies:
+        dump_provider(os.path.join(args.out_dir, "sea.yaml"), sea_proxies,
+                      {"country": "SEA", "source": source,
+                       "generated_at": generated_at})
+        sea_written = True
+        any_written = True
+    status["countries"]["SEA"] = {
+        "candidates": len(SEA_COUNTRIES), "pure": len(sea),
+        "published": len(sea_proxies) if sea_written else 0,
+        "kept_previous": not sea_written,
+        "risks": [entry[0] for entry in sea[:20]],
+        "members": sorted({entry[2]["name"][:2] for entry in sea}),
+    }
+    print(f"SEA: pure={len(sea)} published={len(sea_proxies) if sea_written else 0} kept_previous={not sea_written}")
 
     with open(args.cache, "w", encoding="utf-8") as handle:
         json.dump(cache, handle)
