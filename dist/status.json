@@ -1,22 +1,21 @@
 {
-  "generated_at": "2026-12-18T09:00:17Z",
+  "generated_at": "2026-12-18T09:55:40Z",
   "source": "github-mirror",
-  "source_fetched_at": "2026-12-18T08:29:46.233Z",
+  "source_fetched_at": "2026-12-18T09:29:41.678Z",
   "max_risk": 36,
   "countries": {
     "JP": {
-      "candidates": 30,
-      "pure": 15,
-      "published": 15,
+      "candidates": 33,
+      "pure": 17,
+      "published": 17,
       "kept_previous": false,
       "risks": [
         1,
-        1,
-        1,
+        2,
         2,
         8,
         9,
-        10,
+        22,
         28,
         28,
         28,
@@ -24,21 +23,22 @@
         28,
         28,
         28,
+        28,
+        36,
+        36,
         36
       ]
     },
     "KR": {
       "candidates": 26,
-      "pure": 22,
-      "published": 20,
+      "pure": 18,
+      "published": 18,
       "kept_previous": false,
       "risks": [
         6,
         6,
-        6,
-        12,
         14,
-        15,
+        27,
         28,
         28,
         28,
@@ -56,9 +56,9 @@
       ]
     },
     "US": {
-      "candidates": 4,
-      "pure": 11,
-      "published": 11,
+      "candidates": 0,
+      "pure": 8,
+      "published": 8,
       "kept_previous": false,
       "risks": [
         4,
@@ -68,10 +68,7 @@
         5,
         22,
         22,
-        22,
-        28,
-        28,
-        36
+        22
       ]
     },
     "RU": {
@@ -82,29 +79,27 @@
       "risks": [
         28,
         28,
-        32,
-        36
+        28,
+        32
       ]
     },
     "GB": {
       "candidates": 0,
-      "pure": 3,
-      "published": 3,
+      "pure": 2,
+      "published": 2,
       "kept_previous": false,
       "risks": [
         8,
-        28,
         28
       ]
     },
     "FR": {
-      "candidates": 1,
-      "pure": 5,
-      "published": 5,
+      "candidates": 0,
+      "pure": 4,
+      "published": 4,
       "kept_previous": false,
       "risks": [
         3,
-        28,
         28,
         28,
         28
