@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-18T20:46:18Z
+# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-18T23:40:28Z
 proxies:
-- name: TH纯净97-vpn274822504-d488
+- name: TH纯净97-vpn627775059-d76f
   type: openvpn
-  server: 58.136.183.146
-  port: 1657
+  server: 184.82.43.203
+  port: 1682
   proto: tcp
   udp: true
   username: vpn
