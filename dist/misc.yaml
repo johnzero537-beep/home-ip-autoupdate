@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=2 source=github-mirror generated_at=2026-12-19T06:58:02Z
+# Auto-generated pure residential pool. country=MISC nodes=2 source=github-mirror generated_at=2026-12-19T07:53:19Z
 proxies:
 - name: BG纯净78-pvl204632-7c85
   type: openvpn
@@ -168,14 +168,15 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: ES纯净72-pvl1897528-ca29
+- name: NL纯净78-pvl1770963-c84f
   type: openvpn
-  server: 92.189.47.24
-  port: 1591
+  server: 83.82.140.109
+  port: 1809
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
