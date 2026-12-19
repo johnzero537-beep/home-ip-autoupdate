@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=MISC nodes=1 source=github-mirror generated_at=2026-12-19T09:45:36Z
+# Auto-generated pure residential pool. country=MISC nodes=1 source=github-mirror generated_at=2026-12-19T10:42:29Z
 proxies:
-- name: ES纯净72-pvl1897528-ca29
+- name: BG纯净72-pvl2000974-a766
   type: openvpn
-  server: 92.189.47.24
-  port: 1591
+  server: 84.238.233.12
+  port: 1605
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
