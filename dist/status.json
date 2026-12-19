@@ -1,136 +1,129 @@
 {
-  "generated_at": "2026-12-19T21:41:03Z",
+  "generated_at": "2026-12-19T22:41:07Z",
   "source": "github-mirror",
-  "source_fetched_at": "2026-12-19T21:29:45.355Z",
+  "source_fetched_at": "2026-12-19T22:29:41.197Z",
   "max_risk": 36,
   "countries": {
     "JP": {
-      "candidates": 25,
-      "pure": 15,
-      "published": 15,
+      "candidates": 28,
+      "pure": 22,
+      "published": 20,
       "kept_previous": false,
       "risks": [
+        2,
         36,
         36,
         28,
-        36,
-        11,
         10,
+        8,
+        36,
+        36,
         28,
+        10,
+        36,
+        2,
+        3,
+        10,
         28,
         36,
         0,
-        36,
-        36,
         36,
         36,
         36
       ]
     },
     "KR": {
-      "candidates": 21,
-      "pure": 19,
-      "published": 19,
+      "candidates": 30,
+      "pure": 31,
+      "published": 20,
       "kept_previous": false,
       "risks": [
-        14,
+        8,
         28,
-        36,
-        6,
-        6,
-        36,
-        14,
-        28,
+        20,
         36,
         36,
         12,
-        36,
-        36,
-        30,
-        36,
-        36,
-        30,
+        6,
+        14,
         28,
+        36,
+        36,
+        6,
+        36,
+        6,
+        4,
+        36,
+        36,
+        28,
+        14,
         28
       ]
     },
     "US": {
       "candidates": 1,
-      "pure": 9,
-      "published": 9,
+      "pure": 8,
+      "published": 8,
       "kept_previous": false,
       "risks": [
+        28,
+        22,
+        22,
+        28,
+        4,
+        5,
         36,
-        4,
-        26,
-        28,
-        28,
-        22,
-        4,
-        22,
-        28
+        22
       ]
     },
     "RU": {
       "candidates": 5,
-      "pure": 13,
-      "published": 13,
+      "pure": 8,
+      "published": 8,
       "kept_previous": false,
       "risks": [
-        7,
-        7,
-        14,
         36,
         28,
-        36,
+        0,
+        14,
+        10,
         28,
         8,
-        28,
-        28,
-        28,
-        36,
-        32
+        36
       ]
     },
     "GB": {
       "candidates": 0,
-      "pure": 1,
-      "published": 1,
-      "kept_previous": false,
-      "risks": [
-        28
-      ]
-    },
-    "FR": {
-      "candidates": 1,
-      "pure": 0,
-      "published": 0,
-      "kept_previous": true,
-      "risks": []
-    },
-    "TH": {
-      "candidates": 0,
-      "pure": 0,
-      "published": 0,
-      "kept_previous": true,
-      "risks": []
-    },
-    "MISC": {
-      "candidates": 15,
       "pure": 2,
       "published": 2,
       "kept_previous": false,
       "risks": [
-        7,
-        28
-      ],
-      "members": [
-        "CA",
-        "UA"
+        28,
+        17
       ]
     },
-    "SEA": {
-      "candidates": 9,
+    "FR": {
+      "candidates": 0,
+      "pure": 3,
+      "published": 3,
+      "kept_previous": false,
+      "risks": [
+        28,
+        28,
+        3
+      ]
+    },
+    "TH": {
+      "candidates": 4,
+      "pure": 1,
+      "published": 1,
+      "kept_previous": false,
+      "risks": [
+        3
+      ]
+    },
+    "MISC": {
+      "candidates": 15,
       "pure": 1,
       "published": 1,
       "kept_previous": false,
@@ -138,8 +131,16 @@
         28
       ],
       "members": [
-        "MY"
+        "ES"
       ]
+    },
+    "SEA": {
+      "candidates": 9,
+      "pure": 0,
+      "published": 0,
+      "kept_previous": true,
+      "risks": [],
+      "members": []
     }
   }
 }
