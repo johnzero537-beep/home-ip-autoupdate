@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=FR nodes=4 source=github-mirror generated_at=2026-12-19T06:58:02Z
+# Auto-generated pure residential pool. country=FR nodes=4 source=github-mirror generated_at=2026-12-19T08:49:27Z
 proxies:
 - name: FR纯净97-pvl2398336-ac19
   type: openvpn
@@ -167,10 +167,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: FR纯净72-pvl1712388-3f40
+- name: FR纯净72-pvl640126-dd5a
   type: openvpn
-  server: 90.51.251.39
-  port: 1372
+  server: 82.126.40.235
+  port: 1907
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -334,10 +334,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: FR纯净72-pvl640126-dd5a
+- name: FR纯净72-pvl106940-2267
   type: openvpn
-  server: 82.126.40.235
-  port: 1907
+  server: 92.162.199.24
+  port: 1883
   proto: tcp
   udp: true
   cipher: AES-128-CBC
