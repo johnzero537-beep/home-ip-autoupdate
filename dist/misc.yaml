@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=MISC nodes=1 source=github-mirror generated_at=2026-12-18T23:40:28Z
+# Auto-generated pure residential pool. country=MISC nodes=1 source=github-mirror generated_at=2026-12-19T01:06:01Z
 proxies:
-- name: NL纯净78-pvl1770963-c84f
+- name: BG纯净78-pvl204632-7c85
   type: openvpn
-  server: 83.82.140.109
-  port: 1809
+  server: 78.130.202.150
+  port: 1491
   proto: tcp
   udp: true
   cipher: AES-128-CBC
