@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2026-12-19T14:42:35Z
+# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2026-12-19T15:42:27Z
 proxies:
-- name: GB纯净83-pvl323247-c140
+- name: GB纯净72-pvl2778921-0ea1
   type: openvpn
-  server: 82.7.20.210
-  port: 1538
+  server: 185.138.198.230
+  port: 1996
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
