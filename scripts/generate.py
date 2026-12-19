@@ -32,7 +32,11 @@ PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa",
 MISC_COUNTRIES = {"BG": "bulgaria", "CR": "costa-rica", "ES": "spain",
                   "HU": "hungary", "IE": "ireland", "PT": "portugal",
                   "IN": "india", "ZA": "south-africa",
-                  "EG": "egypt", "NL": "netherlands"}
+                  "EG": "egypt", "NL": "netherlands",
+                  # 2026-12-19 rescan: PVL active TCP rows exist for these
+                  # too; purity gate decides, thin ones just stay empty.
+                  "UA": "ukraine", "CA": "canada", "AU": "australia",
+                  "PL": "poland", "HK": "hong-kong"}
 PVL_COUNTRIES.update(MISC_COUNTRIES)
 # Southeast Asia misc pool: TH has its own pool above (>=3 pure); the
 # rest are too thin for single-country groups (2026-12-18 scan: PH 1
@@ -55,6 +59,9 @@ CACHE_TTL = 6 * 3600
 VG_MIN_SPEED = 10_000_000
 VG_MAX_PING = 200
 PVL_MIN_MBPS = 1.0
+# Thin pools: 0.5Mbps floor so a pure GB/HK node is not stability-killed;
+# purity gate unchanged. Fast nodes still sort first.
+PVL_MIN_MBPS_THIN = {"GB": 0.5, "FR": 0.5, "TH": 0.5, "HK": 0.5}
 PVL_MAX_RTT_MS = 500
 PVL_MAX_AGE_H = 72
 MIRROR_MANIFEST = "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/latest.json"
@@ -82,6 +89,11 @@ def fetch_csv():
         return data.decode("utf-8", "replace"), manifest.get("fetched_at"), "github-mirror"
     except Exception as exc:  # noqa: BLE001 - fall back to official source
         print(f"mirror failed ({exc}); trying official VPN Gate", file=sys.stderr)
+    try:
+        data = fetch("https://raw.githubusercontent.com/rainsstory/vpngate-mirror/main/api/iphone/index.html", 60)
+        return data.decode("utf-8", "replace"), None, "github-mirror-2"
+    except Exception as exc:  # noqa: BLE001
+        print(f"mirror2 failed ({exc}); trying official VPN Gate", file=sys.stderr)
     data = fetch(OFFICIAL_CSV, 60)
     return data.decode("utf-8", "replace"), None, "vpngate-official"
 
@@ -301,9 +313,9 @@ def download_pvl_ovpn(server_id):
     ).read().decode("utf-8", "replace")
 
 
-def pvl_stable(row):
+def pvl_stable(row, country=None):
     """Stability gate for PublicVPNList rows: measured speed, RTT, recency."""
-    if (row.get("checkerMeasuredThroughputMbps") or 0) < PVL_MIN_MBPS:
+    if (row.get("checkerMeasuredThroughputMbps") or 0) < PVL_MIN_MBPS_THIN.get(country, PVL_MIN_MBPS):
         return False
     rtt = row.get("checkerMeasuredTunnelRttMs")
     if rtt is not None and rtt > PVL_MAX_RTT_MS:
@@ -320,7 +332,7 @@ def pvl_proxies(country, dataset, cache, limit=15):
     rows = [row for row in dataset
             if row.get("country") == PVL_COUNTRIES[country]
             and row.get("active") and row.get("proto") == "tcp" and row.get("ip")
-            and pvl_stable(row)]
+            and pvl_stable(row, country)]
     rows.sort(key=lambda row: -(row.get("checkerMeasuredThroughputMbps") or 0))
     seen, pool = set(), []
     for row in rows:
@@ -333,10 +345,12 @@ def pvl_proxies(country, dataset, cache, limit=15):
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
         results = dict(executor.map(lambda ip: check_purity(ip, cache),
                                     [row["ip"] for row in pool]))
+    # Normalize measured Mbps to bps so PVL entries sort comparably
+    # against VPN Gate advertised speed (also bps) in mixed pools.
     pure = [(results[row["ip"]]["risk"],
-             -(row.get("checkerMeasuredThroughputMbps") or 0), row)
+             -int((row.get("checkerMeasuredThroughputMbps") or 0) * 1_000_000), row)
             for row in pool if results.get(row["ip"])]
-    pure.sort(key=lambda entry: (entry[0], entry[1]))
+    pure.sort(key=lambda entry: (entry[1], entry[0]))  # fast first, purity gate already applied
     out = []
     for risk, neg_speed, row in pure:
         if len(out) >= limit:
@@ -438,7 +452,7 @@ def main():
                 print(f"{country}: publicvpnlist pure={len(extra)}")
             except Exception as exc:  # noqa: BLE001
                 print(f"{country}: publicvpnlist failed ({exc})", file=sys.stderr)
-        pure.sort(key=lambda entry: (entry[0], entry[1]))
+        pure.sort(key=lambda entry: (entry[1], entry[0]))  # fast first, purity gate already applied
         proxies = [entry[2] for entry in pure[: args.max_per_country]]
         path = os.path.join(args.out_dir, f"{country.lower()}.yaml")
         written = False
@@ -457,18 +471,30 @@ def main():
         print(f"{country}: candidates={len(pool)} pure={len(pure)} "
               f"published={len(proxies) if written else 0} kept_previous={not written}")
 
-    # Misc combined pool from tail countries.
+    # Misc combined pool from tail countries, both sources (VPN Gate
+    # volunteers appear for e.g. TW even when PVL has no stable row).
     misc = []
-    if pvl_dataset:
-        for cc in MISC_COUNTRIES:
+    for cc in MISC_COUNTRIES:
+        entries = []
+        pool = candidates(rows, cc)
+        if pool:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+                results = dict(executor.map(lambda ip: check_purity(ip, cache),
+                                            [item["ip"] for item in pool]))
+            for item in pool:
+                purity = results.get(item["ip"])
+                if purity:
+                    entries.append((purity["risk"], -item["speed"],
+                                    proxy_dict(cc, item, purity)))
+        if pvl_dataset:
             try:
-                extra = pvl_proxies(cc, pvl_dataset, cache, limit=3)
-                known = {entry[2]["server"] for entry in misc}
-                misc.extend(e for e in extra if e[2]["server"] not in known)
-                print(f"MISC {cc}: pure={len(extra)}")
+                entries.extend(pvl_proxies(cc, pvl_dataset, cache, limit=3))
             except Exception as exc:  # noqa: BLE001
                 print(f"MISC {cc}: failed ({exc})", file=sys.stderr)
-    misc.sort(key=lambda entry: (entry[0], entry[1]))
+        known = {entry[2]["server"] for entry in misc}
+        misc.extend(e for e in entries if e[2]["server"] not in known)
+        print(f"MISC {cc}: pure={len(entries)}")
+    misc.sort(key=lambda entry: (entry[1], entry[0]))
     misc_proxies = [entry[2] for entry in misc[:20]]
     misc_written = False
     if misc_proxies:
@@ -509,7 +535,7 @@ def main():
         known = {entry[2]["server"] for entry in sea}
         sea.extend(e for e in entries if e[2]["server"] not in known)
         print(f"SEA {cc}: pure={len(entries)}")
-    sea.sort(key=lambda entry: (entry[0], entry[1]))
+    sea.sort(key=lambda entry: (entry[1], entry[0]))
     sea_proxies = [entry[2] for entry in sea[:20]]
     sea_written = False
     if sea_proxies:
