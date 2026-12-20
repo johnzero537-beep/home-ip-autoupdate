@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=FR nodes=1 source=github-mirror generated_at=2026-12-20T12:58:25Z
+# Auto-generated pure residential pool. country=FR nodes=1 source=github-mirror generated_at=2026-12-20T13:59:11Z
 proxies:
-- name: FR纯净97-pvl1373509-4084
+- name: FR纯净72-pvl1928670-f5b6
   type: openvpn
-  server: 90.0.58.137
-  port: 1845
+  server: 83.197.182.24
+  port: 1250
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
