@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=US nodes=7 source=github-mirror generated_at=2026-12-20T14:55:09Z
+# Auto-generated pure residential pool. country=US nodes=7 source=github-mirror generated_at=2026-12-20T15:46:29Z
 proxies:
 - name: US纯净64-pvl1166417-6796
   type: openvpn
@@ -501,10 +501,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净72-pvl1826606-0a44
+- name: US纯净64-pvl830643-09d6
   type: openvpn
-  server: 75.117.188.37
-  port: 1208
+  server: 64.233.229.158
+  port: 1502
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -835,15 +835,14 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净96-pvl1597883-fa51
+- name: US纯净95-pvl147499-d88e
   type: openvpn
-  server: 73.111.126.243
-  port: 1889
+  server: 172.248.44.135
+  port: 1416
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
-  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -1003,10 +1002,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净78-pvl866305-da53
+- name: US纯净64-pvl2313386-6546
   type: openvpn
-  server: 172.118.69.174
-  port: 1694
+  server: 66.234.219.122
+  port: 1369
   proto: tcp
   udp: true
   cipher: AES-128-CBC
