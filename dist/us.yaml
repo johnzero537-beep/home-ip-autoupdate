@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=US nodes=9 source=github-mirror generated_at=2026-12-20T05:44:36Z
+# Auto-generated pure residential pool. country=US nodes=9 source=github-mirror generated_at=2026-12-20T06:59:41Z
 proxies:
-- name: US纯净95-vpn132949429-02ee
+- name: US纯净64-vpn789087385-bfaf
   type: openvpn
-  server: 47.152.34.147
-  port: 1350
+  server: 74.188.9.91
+  port: 1660
   proto: tcp
   udp: true
   username: vpn
@@ -1197,10 +1197,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净64-pvl2313386-6546
+- name: US纯净78-pvl2920850-a618
   type: openvpn
-  server: 66.234.219.122
-  port: 1369
+  server: 65.27.182.130
+  port: 1355
   proto: tcp
   udp: true
   cipher: AES-128-CBC
