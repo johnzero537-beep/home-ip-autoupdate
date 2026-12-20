@@ -51,7 +51,10 @@ SEA_COUNTRIES = {"VN": "vietnam", "PH": "philippines", "ID": "indonesia",
 PVL_COUNTRIES.update(SEA_COUNTRIES)
 PVL_DATA = "https://publicvpnlist.com/local/api/vpn-data.php?status=all"
 MAX_RISK = 36
-CACHE_TTL = 6 * 3600
+# Purity can flip within hours (2026-12-20: a MY exit went 28% -> 72%
+# while its pool was kept_previous), so keep the cache short and
+# revalidate kept pools fresh every run (see revalidate_previous).
+CACHE_TTL = 2 * 3600
 # Stability gate (King: keep only stable nodes, prune the rest):
 # VPN Gate candidates need >=10 Mbps advertised speed and ping <=200ms;
 # PublicVPNList candidates need >=1 Mbps measured throughput, tunnel RTT
@@ -379,6 +382,34 @@ def pvl_proxies(country, dataset, cache, limit=15):
     return out
 
 
+def revalidate_previous(path, cache):
+    """Fresh purity re-check of a kept pool; drop nodes that turned dirty.
+
+    Returns (proxies, risks). Empty list means the old pool is fully
+    stale/impure and must be overwritten empty rather than kept.
+    """
+    if not os.path.exists(path):
+        return [], []
+    try:
+        import yaml
+        old = yaml.safe_load(open(path, encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return [], []
+    proxies = old.get("proxies") or []
+    ips = [p.get("server") for p in proxies if p.get("server")]
+    for ip in ips:
+        cache.pop(ip, None)  # force fresh check, ignore CACHE_TTL
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+        results = dict(executor.map(lambda ip: check_purity(ip, cache), ips))
+    kept, risks = [], []
+    for proxy in proxies:
+        purity = results.get(proxy.get("server"))
+        if purity:
+            kept.append(proxy)
+            risks.append(purity["risk"])
+    return kept, risks
+
+
 def dump_provider(path, proxies, meta):
     try:
         import yaml
@@ -456,17 +487,23 @@ def main():
         proxies = [entry[2] for entry in pure[: args.max_per_country]]
         path = os.path.join(args.out_dir, f"{country.lower()}.yaml")
         written = False
-        if proxies:
+        revalidated = False
+        risks = [entry[0] for entry in pure[: args.max_per_country]]
+        if not proxies:
+            proxies, risks = revalidate_previous(path, cache)
+            revalidated = True
+        if proxies or revalidated:
             dump_provider(path, proxies, {"country": country, "source": source,
                                           "generated_at": generated_at})
             written = True
-            any_written = True
+            any_written = any_written or bool(proxies)
         status["countries"][country] = {
             "candidates": len(pool),
             "pure": len(pure),
             "published": len(proxies) if written else 0,
             "kept_previous": not written,
-            "risks": [entry[0] for entry in pure[: args.max_per_country]],
+            "revalidated_previous": revalidated,
+            "risks": risks,
         }
         print(f"{country}: candidates={len(pool)} pure={len(pure)} "
               f"published={len(proxies) if written else 0} kept_previous={not written}")
@@ -497,17 +534,24 @@ def main():
     misc.sort(key=lambda entry: (entry[1], entry[0]))
     misc_proxies = [entry[2] for entry in misc[:20]]
     misc_written = False
-    if misc_proxies:
+    misc_revalidated = False
+    misc_risks = [entry[0] for entry in misc[:20]]
+    if not misc_proxies:
+        misc_proxies, misc_risks = revalidate_previous(
+            os.path.join(args.out_dir, "misc.yaml"), cache)
+        misc_revalidated = True
+    if misc_proxies or misc_revalidated:
         dump_provider(os.path.join(args.out_dir, "misc.yaml"), misc_proxies,
                       {"country": "MISC", "source": source,
                        "generated_at": generated_at})
         misc_written = True
-        any_written = True
+        any_written = any_written or bool(misc_proxies)
     status["countries"]["MISC"] = {
         "candidates": len(MISC_COUNTRIES), "pure": len(misc),
         "published": len(misc_proxies) if misc_written else 0,
         "kept_previous": not misc_written,
-        "risks": [entry[0] for entry in misc[:20]],
+        "revalidated_previous": misc_revalidated,
+        "risks": misc_risks,
         "members": sorted({entry[2]["name"][:2] for entry in misc}),
     }
     print(f"MISC: pure={len(misc)} published={len(misc_proxies) if misc_written else 0} kept_previous={not misc_written}")
@@ -538,17 +582,24 @@ def main():
     sea.sort(key=lambda entry: (entry[1], entry[0]))
     sea_proxies = [entry[2] for entry in sea[:20]]
     sea_written = False
-    if sea_proxies:
+    sea_revalidated = False
+    sea_risks = [entry[0] for entry in sea[:20]]
+    if not sea_proxies:
+        sea_proxies, sea_risks = revalidate_previous(
+            os.path.join(args.out_dir, "sea.yaml"), cache)
+        sea_revalidated = True
+    if sea_proxies or sea_revalidated:
         dump_provider(os.path.join(args.out_dir, "sea.yaml"), sea_proxies,
                       {"country": "SEA", "source": source,
                        "generated_at": generated_at})
         sea_written = True
-        any_written = True
+        any_written = any_written or bool(sea_proxies)
     status["countries"]["SEA"] = {
         "candidates": len(SEA_COUNTRIES), "pure": len(sea),
         "published": len(sea_proxies) if sea_written else 0,
         "kept_previous": not sea_written,
-        "risks": [entry[0] for entry in sea[:20]],
+        "revalidated_previous": sea_revalidated,
+        "risks": sea_risks,
         "members": sorted({entry[2]["name"][:2] for entry in sea}),
     }
     print(f"SEA: pure={len(sea)} published={len(sea_proxies) if sea_written else 0} kept_previous={not sea_written}")
