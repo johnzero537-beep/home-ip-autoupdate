@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=6 source=github-mirror generated_at=2026-12-20T13:59:11Z
+# Auto-generated pure residential pool. country=MISC nodes=6 source=github-mirror generated_at=2026-12-20T14:55:09Z
 proxies:
 - name: HU纯净64-vpn168987812-5a8d
   type: openvpn
