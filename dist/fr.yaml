@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=FR nodes=3 source=github-mirror generated_at=2026-12-21T14:13:43Z
+# Auto-generated pure residential pool. country=FR nodes=3 source=github-mirror generated_at=2026-12-21T15:01:52Z
 proxies:
 - name: FR纯净72-pvl1928670-f5b6
   type: openvpn
