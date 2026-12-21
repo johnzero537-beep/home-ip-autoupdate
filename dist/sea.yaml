@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=SEA nodes=2 source=github-mirror generated_at=2026-12-21T22:50:16Z
+# Auto-generated pure residential pool. country=SEA nodes=2 source=github-mirror generated_at=2026-12-21T23:44:27Z
 proxies:
 - name: VN纯净72-vpn265193740-be11
   type: openvpn
