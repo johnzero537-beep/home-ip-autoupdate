@@ -22,10 +22,10 @@ import http.cookiejar
 import urllib.parse
 import urllib.request
 
-COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR", "TH")
+COUNTRIES = ("JP", "KR", "US", "RU", "GB", "FR", "TH", "HK", "TW")
 PVL_COUNTRIES = {"JP": "japan", "KR": "south-korea", "US": "usa",
                  "RU": "russia", "GB": "uk", "FR": "france",
-                 "TH": "thailand"}
+                 "TH": "thailand", "HK": "hong-kong", "TW": "taiwan"}
 # Misc pool: tail countries with only 1-3 pure residential nodes each,
 # combined into one url-test group (exit country varies). Netherlands
 # (3 pure) is folded in here instead of its own thin group.
@@ -36,7 +36,7 @@ MISC_COUNTRIES = {"BG": "bulgaria", "CR": "costa-rica", "ES": "spain",
                   # 2026-12-19 rescan: PVL active TCP rows exist for these
                   # too; purity gate decides, thin ones just stay empty.
                   "UA": "ukraine", "CA": "canada", "AU": "australia",
-                  "PL": "poland", "HK": "hong-kong"}
+                  "PL": "poland"}
 PVL_COUNTRIES.update(MISC_COUNTRIES)
 # Southeast Asia misc pool: TH has its own pool above (>=3 pure); the
 # rest are too thin for single-country groups (2026-12-18 scan: PH 1
@@ -64,7 +64,7 @@ VG_MAX_PING = 200
 PVL_MIN_MBPS = 1.0
 # Thin pools: 0.5Mbps floor so a pure GB/HK node is not stability-killed;
 # purity gate unchanged. Fast nodes still sort first.
-PVL_MIN_MBPS_THIN = {"GB": 0.5, "FR": 0.5, "TH": 0.5, "HK": 0.5}
+PVL_MIN_MBPS_THIN = {"GB": 0.5, "FR": 0.5, "TH": 0.5, "HK": 0.5, "TW": 0.5}
 PVL_MAX_RTT_MS = 500
 PVL_MAX_AGE_H = 72
 MIRROR_MANIFEST = "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/latest.json"
@@ -382,6 +382,68 @@ def pvl_proxies(country, dataset, cache, limit=15):
     return out
 
 
+
+# --- freesub-v2 candidate source (adopted 2026-12-22 for HK/TW/KR) ---
+# cheshi888/freesub-v2 aggregates public subscriptions and publishes a
+# residential audit with sing-box-measured exit IPs. Source labels are
+# NOT trusted (sampled mislabel rate 6/10): every candidate exit IP is
+# rechecked here against King's xbuding gate before publishing.
+FREESUB_BASE = "https://raw.githubusercontent.com/cheshi888/freesub-v2/main/output"
+FREESUB_COUNTRIES = ("HK", "TW", "KR")
+FREESUB_FIELDS = {
+    "ss": ("cipher", "password", "udp"),
+    "trojan": ("password", "sni", "skip-cert-verify", "udp", "network",
+               "ws-opts", "grpc-opts"),
+    "vless": ("uuid", "tls", "servername", "flow", "client-fingerprint",
+              "reality-opts", "network", "ws-opts", "grpc-opts", "udp"),
+    "vmess": ("uuid", "alterId", "cipher", "tls", "servername", "network",
+              "ws-opts", "grpc-opts", "udp"),
+}
+
+
+def freesub_proxies(cache):
+    """Return {cc: [(risk, neg_speed, proxy)]} for HK/TW/KR, gate-checked."""
+    import yaml
+    audit = fetch(f"{FREESUB_BASE}/residential-audit.txt", 45).decode(
+        "utf-8", "ignore")
+    clash = yaml.safe_load(fetch(f"{FREESUB_BASE}/residential-clash.yaml", 45))
+    by_endpoint = {(str(p.get("server")), int(p.get("port") or 0)): p
+                   for p in (clash or {}).get("proxies") or []}
+    blocks = re.findall(
+        r"\[\d+\]\s+(\w{2})\b.*?exit_ip\s*:\s*(\S+).*?"
+        r"server\s*:\s*(\S+):(\d+)\s*\((\w+)\)",
+        audit, re.S)
+    out = {cc: [] for cc in FREESUB_COUNTRIES}
+    seen_exit = set()
+    for cc, exit_ip, server, port, proto in blocks:
+        if cc not in FREESUB_COUNTRIES or exit_ip in seen_exit:
+            continue
+        node = by_endpoint.get((server, int(port)))
+        if not node or node.get("type") not in FREESUB_FIELDS:
+            continue
+        seen_exit.add(exit_ip)
+        _, purity = check_purity(exit_ip, cache)
+        if not purity:
+            print(f"FREESUB {cc} exit {exit_ip}: rejected by xbuding gate")
+            continue
+        proxy = {"name": "", "type": node["type"],
+                 "server": server, "port": int(port)}
+        for field in FREESUB_FIELDS[node["type"]]:
+            if field in node:
+                proxy[field] = node[field]
+        proxy.setdefault("udp", True)
+        suffix = hashlib.sha1(f"{server}|{port}|{exit_ip}".encode()).hexdigest()[:4]
+        # Checked exit IP encoded in the name so revalidate_previous can
+        # recheck purity of the exit, not the (possibly CDN) entry.
+        proxy["name"] = (f"{cc}纯净{100 - purity['risk']}-freesub-{suffix}"
+                         f"-x{exit_ip.replace('.', '-')}")
+        # Rank freesub like a 5 Mbps measured node: below fast VG/PVL
+        # pools, above thin-pool leftovers.
+        out[cc].append((purity["risk"], -5_000_000, proxy))
+        print(f"FREESUB {cc} exit {exit_ip}: risk={purity['risk']} accepted")
+    return out
+
+
 def revalidate_previous(path, cache):
     """Fresh purity re-check of a kept pool; drop nodes that turned dirty.
 
@@ -396,14 +458,19 @@ def revalidate_previous(path, cache):
     except Exception:  # noqa: BLE001
         return [], []
     proxies = old.get("proxies") or []
-    ips = [p.get("server") for p in proxies if p.get("server")]
+
+    def checked_ip(p):
+        m = re.search(r"-x(\d+-\d+-\d+-\d+)$", p.get("name") or "")
+        return m.group(1).replace("-", ".") if m else p.get("server")
+
+    ips = [checked_ip(p) for p in proxies if p.get("server")]
     for ip in ips:
         cache.pop(ip, None)  # force fresh check, ignore CACHE_TTL
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
         results = dict(executor.map(lambda ip: check_purity(ip, cache), ips))
     kept, risks = [], []
     for proxy in proxies:
-        purity = results.get(proxy.get("server"))
+        purity = results.get(checked_ip(proxy))
         if purity:
             kept.append(proxy)
             risks.append(purity["risk"])
@@ -459,6 +526,12 @@ def main():
         print(f"publicvpnlist failed ({exc}); VPN Gate only", file=sys.stderr)
         pvl_dataset = []
 
+    try:
+        freesub = freesub_proxies(cache)
+    except Exception as exc:  # noqa: BLE001 - third source is best-effort
+        print(f"freesub failed ({exc}); continuing without it", file=sys.stderr)
+        freesub = {}
+
     generated_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     status = {"generated_at": generated_at, "source": source,
               "source_fetched_at": fetched_at, "max_risk": MAX_RISK, "countries": {}}
@@ -483,6 +556,13 @@ def main():
                 print(f"{country}: publicvpnlist pure={len(extra)}")
             except Exception as exc:  # noqa: BLE001
                 print(f"{country}: publicvpnlist failed ({exc})", file=sys.stderr)
+        if freesub.get(country):
+            known = {entry[2]["server"] for entry in pure}
+            pure.extend(entry for entry in freesub[country]
+                        if entry[2]["server"] not in known
+                        or entry[2]["name"].rsplit("-x", 1)[-1]
+                        not in {e[2]["name"].rsplit("-x", 1)[-1] for e in pure})
+            print(f"{country}: freesub pure={len(freesub[country])}")
         pure.sort(key=lambda entry: (entry[1], entry[0]))  # fast first, purity gate already applied
         proxies = [entry[2] for entry in pure[: args.max_per_country]]
         path = os.path.join(args.out_dir, f"{country.lower()}.yaml")

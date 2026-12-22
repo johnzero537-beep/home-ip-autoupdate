@@ -1,0 +1,10 @@
+# Auto-generated pure residential pool. country=HK nodes=1 source=freesub-v2+xbuding generated_at=2026-12-22T08:17:43Z
+proxies:
+- name: HK纯净89-freesub-f2dc-x183-179-145-46
+  type: trojan
+  server: f01.fzvip1.com
+  port: 27120
+  password: bd596c57-76fe-4da7-8832-4fa46c67d02d
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true

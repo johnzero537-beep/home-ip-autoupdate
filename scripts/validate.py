@@ -4,7 +4,12 @@ import sys
 
 import yaml
 
-REQUIRED = ("name", "type", "server", "port", "proto", "ca")
+REQUIRED = ("name", "type", "server", "port")
+# freesub-v2 candidates are ss/trojan/vless/vmess, not OpenVPN; each
+# type must carry its own credential field.
+CREDENTIAL = {"openvpn": ("proto", "ca"), "ss": ("cipher", "password"),
+              "trojan": ("password",), "vless": ("uuid",),
+              "vmess": ("uuid",)}
 
 
 def main(paths):
@@ -20,7 +25,12 @@ def main(paths):
             for field in REQUIRED:
                 if not proxy.get(field):
                     raise SystemExit(f"{path}: {proxy.get('name')} missing {field}")
-            if proxy["type"] != "openvpn" or proxy["proto"] != "tcp":
+            if proxy["type"] not in CREDENTIAL:
+                raise SystemExit(f"{path}: {proxy['name']} unknown type {proxy['type']}")
+            for field in CREDENTIAL[proxy["type"]]:
+                if not proxy.get(field):
+                    raise SystemExit(f"{path}: {proxy['name']} missing {field}")
+            if proxy["type"] == "openvpn" and proxy["proto"] != "tcp":
                 raise SystemExit(f"{path}: {proxy['name']} is not TCP OpenVPN")
             if proxy["name"] in names:
                 raise SystemExit(f"{path}: duplicate name {proxy['name']}")

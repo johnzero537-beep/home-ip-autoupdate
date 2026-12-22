@@ -1,0 +1,10 @@
+# Auto-generated pure residential pool. country=TW nodes=1 source=freesub-v2+xbuding generated_at=2026-12-22T08:17:43Z
+proxies:
+- name: TW纯净75-freesub-5565-x111-252-178-27
+  type: trojan
+  server: iikk.j7qe.47mb.a.rros.cc
+  port: 9444
+  password: V9uirQlKS-ZRd4jw9MbQI9HsMQbyeMo4VHWtfXIj6sk
+  sni: iikk.j7qe.47mb.a.rros.cc
+  skip-cert-verify: true
+  udp: true
