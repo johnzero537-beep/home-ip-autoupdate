@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-23T04:59:48Z
+# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-23T05:56:23Z
 proxies:
 - name: HK纯净89-freesub-f2dc-x183-179-145-46
   type: trojan
