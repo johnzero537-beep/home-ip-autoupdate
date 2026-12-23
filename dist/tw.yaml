@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-23T02:57:38Z
+# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-23T03:58:44Z
 proxies:
 - name: TW纯净75-freesub-5565-x111-252-178-27
   type: trojan
