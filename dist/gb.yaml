@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=GB nodes=3 source=github-mirror generated_at=2026-12-24T18:57:12Z
+# Auto-generated pure residential pool. country=GB nodes=3 source=github-mirror generated_at=2026-12-24T19:51:08Z
 proxies:
 - name: GB纯净78-pvl1799249-66f0
   type: openvpn
@@ -335,7 +335,7 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: GB纯净83-pvl355458-1b54
+- name: GB纯净83-pvl323247-c140
   type: openvpn
   server: 82.7.20.210
   port: 1538
