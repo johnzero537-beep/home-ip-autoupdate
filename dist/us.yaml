@@ -1,14 +1,13 @@
-# Auto-generated pure residential pool. country=US nodes=5 source=github-mirror generated_at=2026-12-24T16:56:28Z
+# Auto-generated pure residential pool. country=US nodes=5 source=github-mirror generated_at=2026-12-24T17:50:28Z
 proxies:
-- name: US纯净88-pvl950183-0713
+- name: US纯净95-pvl852456-5c82
   type: openvpn
-  server: 173.24.175.184
-  port: 1720
+  server: 23.242.141.131
+  port: 1253
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
-  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -168,10 +167,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净95-pvl852456-5c82
+- name: US纯净83-pvl454745-0a2e
   type: openvpn
-  server: 23.242.141.131
-  port: 1253
+  server: 47.183.199.66
+  port: 1676
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -502,10 +501,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净78-pvl2920850-a618
+- name: US纯净73-pvl910355-827c
   type: openvpn
-  server: 65.27.182.130
-  port: 1355
+  server: 76.91.148.144
+  port: 1810
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -669,10 +668,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净72-pvl684226-b103
+- name: US纯净78-pvl2920850-a618
   type: openvpn
-  server: 98.188.162.135
-  port: 1254
+  server: 65.27.182.130
+  port: 1355
   proto: tcp
   udp: true
   cipher: AES-128-CBC
