@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=SEA nodes=1 source=github-mirror generated_at=2026-12-25T01:14:17Z
+# Auto-generated pure residential pool. country=SEA nodes=1 source=github-mirror generated_at=2026-12-25T02:13:19Z
 proxies:
-- name: VN纯净72-vpn156239540-a2c7
+- name: VN纯净80-vpn581509970-0bbb
   type: openvpn
-  server: 116.104.90.114
-  port: 1651
+  server: 42.117.139.245
+  port: 1960
   proto: tcp
   udp: true
   username: vpn
