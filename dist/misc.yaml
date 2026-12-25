@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=7 source=github-mirror generated_at=2026-12-25T09:55:22Z
+# Auto-generated pure residential pool. country=MISC nodes=7 source=github-mirror generated_at=2026-12-25T10:54:35Z
 proxies:
 - name: NL纯净78-pvl1770963-c84f
   type: openvpn
