@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=RU nodes=2 source=github-mirror generated_at=2026-12-26T20:44:44Z
+# Auto-generated pure residential pool. country=RU nodes=2 source=github-mirror generated_at=2026-12-26T21:42:29Z
 proxies:
-- name: RU纯净64-pvl678884-9ea2
+- name: RU纯净91-pvl901986-faa3
   type: openvpn
-  server: 88.201.226.129
-  port: 1545
+  server: 178.252.126.110
+  port: 1394
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -167,15 +168,14 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: RU纯净64-pvl2153867-1ca9
+- name: RU纯净100-pvl480780-26eb
   type: openvpn
-  server: 86.102.108.34
-  port: 1780
+  server: 188.44.113.19
+  port: 1753
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
-  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
