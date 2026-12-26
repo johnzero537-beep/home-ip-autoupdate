@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=MISC nodes=4 source=github-mirror generated_at=2026-12-26T07:07:07Z
+# Auto-generated pure residential pool. country=MISC nodes=4 source=github-mirror generated_at=2026-12-26T08:00:17Z
 proxies:
-- name: CA纯净96-pvl904256-a631
+- name: ES纯净72-pvl1897528-ca29
   type: openvpn
-  server: 166.62.190.20
-  port: 1780
+  server: 92.189.47.24
+  port: 1591
   proto: tcp
   udp: true
   cipher: AES-128-CBC

@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=US nodes=6 source=github-mirror generated_at=2026-12-26T07:07:07Z
+# Auto-generated pure residential pool. country=US nodes=6 source=github-mirror generated_at=2026-12-26T08:00:17Z
 proxies:
 - name: US纯净64-pvl128224-aa39
   type: openvpn
