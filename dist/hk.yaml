@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-26T12:56:54Z
+# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-26T13:50:45Z
 proxies:
-- name: HK纯净68-pvl1876007-c539
+- name: HK纯净89-pvl115841-2093
   type: openvpn
-  server: 113.28.199.46
-  port: 1760
+  server: 123.203.50.116
+  port: 1837
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
