@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=8 source=github-mirror generated_at=2026-12-27T18:52:57Z
+# Auto-generated pure residential pool. country=MISC nodes=10 source=github-mirror generated_at=2026-12-27T19:45:23Z
 proxies:
 - name: PL纯净100-pvl1244291-7692
   type: openvpn
@@ -502,23 +502,32 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: HU纯净96-mono-b173-x78-131-59-191
+- name: IN纯净78-mono-a5c8-x103-123-157-2
+  type: socks5
+  server: 103.101.233.73
+  port: 1080
+  udp: true
+- name: ES纯净97-sol-6fb7-x194-224-186-252
   type: http
-  server: 78.131.59.191
-  port: 8080
-- name: IN纯净67-mono-c4b1-x183-87-218-138
-  type: http
-  server: 182.95.139.60
-  port: 8080
-- name: BG纯净72-sol-c74a-x80-72-66-116
-  type: http
-  server: 77.85.175.148
-  port: 443
+  server: 194.224.186.253
+  port: 8000
 - name: PL纯净97-sol-672a-x217-96-36-36
   type: http
   server: 217.96.36.36
   port: 443
+- name: BG纯净72-sol-c74a-x80-72-66-116
+  type: http
+  server: 77.85.175.148
+  port: 443
+- name: CR纯净78-sol-1a24-x201-202-103-10
+  type: http
+  server: 190.211.102.2
+  port: 443
 - name: PL纯净92-sol-22e3-x193-176-40-122
   type: http
   server: 193.176.40.123
+  port: 443
+- name: IN纯净96-sol-efc8-x161-248-65-17
+  type: http
+  server: 161.248.65.133
   port: 443
