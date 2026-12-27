@@ -1,16 +1,12 @@
-# Auto-generated pure residential pool. country=MISC nodes=4 source=github-mirror generated_at=2026-12-27T16:46:15Z
+# Auto-generated pure residential pool. country=MISC nodes=3 source=github-mirror generated_at=2026-12-27T17:40:59Z
 proxies:
-- name: PL纯净92-sol-22e3-x193-176-40-122
+- name: HU纯净96-sol-b173-x78-131-59-191
   type: http
-  server: 193.176.40.123
-  port: 443
+  server: 78.131.59.191
+  port: 8080
 - name: PL纯净97-sol-672a-x217-96-36-36
   type: http
   server: 217.96.36.36
-  port: 443
-- name: CR纯净78-sol-1a24-x201-202-103-10
-  type: http
-  server: 190.211.102.2
   port: 443
 - name: IN纯净96-sol-efc8-x161-248-65-17
   type: http

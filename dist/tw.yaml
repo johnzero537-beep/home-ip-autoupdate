@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-27T16:46:15Z
+# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-27T17:40:59Z
 proxies:
 - name: TW纯净74-pvl49467-e92f
   type: openvpn
