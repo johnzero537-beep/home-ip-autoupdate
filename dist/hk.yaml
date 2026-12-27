@@ -1,5 +1,9 @@
-# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-27T14:44:54Z
+# Auto-generated pure residential pool. country=HK nodes=2 source=github-mirror generated_at=2026-12-27T15:42:56Z
 proxies:
+- name: HK纯净74-mono-2218-x210-176-114-164
+  type: http
+  server: 210.176.114.190
+  port: 8080
 - name: HK纯净89-pvl115841-2093
   type: openvpn
   server: 123.203.50.116
