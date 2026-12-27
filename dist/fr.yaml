@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=FR nodes=2 source=github-mirror generated_at=2026-12-27T13:53:05Z
+# Auto-generated pure residential pool. country=FR nodes=2 source=github-mirror generated_at=2026-12-27T14:44:54Z
 proxies:
 - name: FR纯净94-sol-5122-x185-210-108-69
   type: http
