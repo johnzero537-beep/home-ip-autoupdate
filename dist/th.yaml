@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TH nodes=3 source=github-mirror generated_at=2026-12-27T19:45:23Z
+# Auto-generated pure residential pool. country=TH nodes=2 source=github-mirror generated_at=2026-12-27T20:45:34Z
 proxies:
 - name: TH纯净96-pvl880943-3f07
   type: openvpn
@@ -167,12 +167,7 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: TH纯净82-mono-b704-x125-26-23-50
-  type: socks5
-  server: 125.26.23.50
-  port: 1080
-  udp: true
-- name: TH纯净64-sol-11bc-x180-180-109-40
+- name: TH纯净96-mono-6168-x180-183-182-189
   type: http
-  server: 180.180.109.40
+  server: 180.183.182.189
   port: 8080
