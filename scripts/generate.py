@@ -444,6 +444,188 @@ def freesub_proxies(cache):
     return out
 
 
+# --- solproxy + monosans candidate sources (adopted 2026-12-27) ---
+# Public HTTP/SOCKS5 proxy lists with measured exit IPs. Source labels
+# are NOT trusted: every candidate exit IP is rechecked here against
+# King's xbuding gate before publishing. These are open proxies run by
+# strangers, so they are published ONLY as landing nodes behind the
+# front layer (same as every pool here), never as a direct exit.
+SOLPROXY_URL = ("https://raw.githubusercontent.com/solproxy/"
+                "sol-free-proxy-list/main/proxies.json")
+MONOSANS_URL = ("https://raw.githubusercontent.com/monosans/"
+                "proxy-list/main/proxies.json")
+PUBLIC_MAX_LATENCY_MS = 2500
+PUBLIC_MIN_SPEED_KBS = 20
+# Cap gate checks per country (fastest first) so the hourly run stays
+# bounded even when a source lists hundreds of rows for one country.
+PUBLIC_PER_COUNTRY_CAP = 30
+
+
+def pool_key(country):
+    """Map an exit country to its pool: own pool, SEA, MISC, or None."""
+    if country in COUNTRIES:
+        return country
+    if country in SEA_COUNTRIES:
+        return "SEA"
+    if country in MISC_COUNTRIES:
+        return "MISC"
+    return None
+
+
+def _num(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _public_candidate(source, country, server, port, proto, exit_ip,
+                      latency_ms, neg_speed, username=None, password=None):
+    pool = pool_key(country or "")
+    port = _num(port)
+    if not pool or not server or not port or not 1 <= port <= 65535:
+        return None
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", str(server)):
+        return None
+    try:
+        ipaddress.ip_address(exit_ip or "")
+    except ValueError:
+        return None
+    return {"source": source, "country": country, "pool": pool,
+            "server": str(server), "port": int(port), "proto": proto,
+            "exit_ip": exit_ip, "latency_ms": latency_ms,
+            "neg_speed": neg_speed,
+            "username": username, "password": password}
+
+
+def solproxy_candidates():
+    payload = json.loads(fetch(SOLPROXY_URL, 45).decode("utf-8", "replace"))
+    rows = payload.get("proxies") if isinstance(payload, dict) else payload
+    out = []
+    for row in rows or []:
+        # Only the source's residential label is even a candidate;
+        # datacenter/mobile rows never reach the purity gate.
+        if row.get("type") != "residential":
+            continue
+        proto = {"http": "http", "https": "http",
+                 "socks5": "socks5"}.get(str(row.get("protocol")).lower())
+        latency = _num(row.get("latency_ms"))
+        speed_kbs = _num(row.get("speed_kbs"))
+        if not proto or latency is None or latency > PUBLIC_MAX_LATENCY_MS:
+            continue
+        if speed_kbs is None or speed_kbs < PUBLIC_MIN_SPEED_KBS:
+            continue
+        # Rank by measured speed (KB/s -> bps), capped at 2 Mbps so
+        # these always sort below fast VPN Gate / PublicVPNList nodes.
+        neg_speed = -min(int(speed_kbs * 8000), 2_000_000)
+        cand = _public_candidate("sol", row.get("country"), row.get("ip"),
+                                 row.get("port"), proto, row.get("exit_ip"),
+                                 latency, neg_speed)
+        if cand:
+            out.append(cand)
+    return out
+
+
+def monosans_candidates():
+    rows = json.loads(fetch(MONOSANS_URL, 45).decode("utf-8", "replace"))
+    out = []
+    for row in rows or []:
+        proto = str(row.get("protocol")).lower()
+        if proto not in ("http", "socks5"):  # Mihomo has no socks4 type
+            continue
+        timeout = _num(row.get("timeout"))
+        if timeout is None or timeout * 1000 > PUBLIC_MAX_LATENCY_MS:
+            continue
+        geo = row.get("geolocation") or {}
+        country = ((geo.get("country") or {}).get("iso_code")
+                   or (geo.get("registered_country") or {}).get("iso_code"))
+        # No speed measurement: rank by check latency, always below
+        # 1 Mbps so fast VPN Gate / PublicVPNList nodes stay ahead.
+        neg_speed = -1_000_000 + int(timeout * 1000)
+        username = row.get("username")
+        password = row.get("password")
+        if str(username) in ("None", "", "null"):
+            username = password = None
+        cand = _public_candidate("mono", country, row.get("host"),
+                                 row.get("port"), proto, row.get("exit_ip"),
+                                 timeout * 1000, neg_speed,
+                                 username, password)
+        if cand:
+            out.append(cand)
+    return out
+
+
+def public_proxies(cache):
+    """Return {pool: [(risk, neg_speed, proxy)]} gate-checked, deduped."""
+    candidates = []
+    for name, loader in (("solproxy", solproxy_candidates),
+                         ("monosans", monosans_candidates)):
+        try:
+            loaded = loader()
+            print(f"{name}: candidates={len(loaded)}")
+            candidates.extend(loaded)
+        except Exception as exc:  # noqa: BLE001 - each source best-effort
+            print(f"{name} failed ({exc}); continuing without it",
+                  file=sys.stderr)
+    # Fastest first per country, capped; solproxy wins exit-IP ties
+    # because it carries a residential label and a speed measurement.
+    candidates.sort(key=lambda c: (0 if c["source"] == "sol" else 1,
+                                   c["latency_ms"]))
+    per_country, seen_exit, pool_candidates = {}, set(), []
+    for cand in candidates:
+        if cand["exit_ip"] in seen_exit:
+            continue
+        if per_country.get(cand["country"], 0) >= PUBLIC_PER_COUNTRY_CAP:
+            continue
+        seen_exit.add(cand["exit_ip"])
+        per_country[cand["country"]] = per_country.get(cand["country"], 0) + 1
+        pool_candidates.append(cand)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+        results = dict(executor.map(lambda ip: check_purity(ip, cache),
+                                    [c["exit_ip"] for c in pool_candidates]))
+    out = {}
+    for cand in pool_candidates:
+        purity = results.get(cand["exit_ip"])
+        if not purity:
+            continue
+        proxy = {"name": "", "type": cand["proto"],
+                 "server": cand["server"], "port": cand["port"]}
+        if cand["proto"] == "socks5":
+            proxy["udp"] = True
+        if cand["username"]:
+            proxy["username"] = cand["username"]
+            proxy["password"] = cand["password"]
+        suffix = hashlib.sha1(
+            f"{cand['server']}|{cand['port']}|{cand['exit_ip']}".encode()
+        ).hexdigest()[:4]
+        # Checked exit IP encoded in the name so revalidate_previous can
+        # recheck purity of the exit, not the proxy entry point.
+        proxy["name"] = (f"{cand['country']}纯净{100 - purity['risk']}-"
+                         f"{cand['source']}-{suffix}"
+                         f"-x{cand['exit_ip'].replace('.', '-')}")
+        out.setdefault(cand["pool"], []).append(
+            (purity["risk"], cand["neg_speed"], proxy))
+    for pool in sorted(out):
+        print(f"public {pool}: pure={len(out[pool])}")
+    return out
+
+
+def exit_of(proxy):
+    """Purity-checked exit IP of a published proxy (name suffix or server)."""
+    match = re.search(r"-x(\d+-\d+-\d+-\d+)$", proxy.get("name") or "")
+    return match.group(1).replace("-", ".") if match else proxy.get("server")
+
+
+def merge_extra(pure, extra):
+    """Append extra entries whose checked exit IP is not already pooled."""
+    seen = {exit_of(entry[2]) for entry in pure}
+    for entry in extra:
+        exit_ip = exit_of(entry[2])
+        if exit_ip not in seen:
+            seen.add(exit_ip)
+            pure.append(entry)
+
+
 def revalidate_previous(path, cache):
     """Fresh purity re-check of a kept pool; drop nodes that turned dirty.
 
@@ -532,9 +714,19 @@ def main():
         print(f"freesub failed ({exc}); continuing without it", file=sys.stderr)
         freesub = {}
 
+    try:
+        public = public_proxies(cache)
+    except Exception as exc:  # noqa: BLE001 - public sources best-effort
+        print(f"public sources failed ({exc}); continuing without them",
+              file=sys.stderr)
+        public = {}
+
     generated_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     status = {"generated_at": generated_at, "source": source,
-              "source_fetched_at": fetched_at, "max_risk": MAX_RISK, "countries": {}}
+              "source_fetched_at": fetched_at, "max_risk": MAX_RISK,
+              "public_sources": {pool: len(entries)
+                                 for pool, entries in sorted(public.items())},
+              "countries": {}}
     any_written = False
 
     for country in COUNTRIES:
@@ -563,6 +755,9 @@ def main():
                         or entry[2]["name"].rsplit("-x", 1)[-1]
                         not in {e[2]["name"].rsplit("-x", 1)[-1] for e in pure})
             print(f"{country}: freesub pure={len(freesub[country])}")
+        if public.get(country):
+            merge_extra(pure, public[country])
+            print(f"{country}: public pure={len(public[country])}")
         pure.sort(key=lambda entry: (entry[1], entry[0]))  # fast first, purity gate already applied
         proxies = [entry[2] for entry in pure[: args.max_per_country]]
         path = os.path.join(args.out_dir, f"{country.lower()}.yaml")
@@ -611,6 +806,9 @@ def main():
         known = {entry[2]["server"] for entry in misc}
         misc.extend(e for e in entries if e[2]["server"] not in known)
         print(f"MISC {cc}: pure={len(entries)}")
+    if public.get("MISC"):
+        merge_extra(misc, public["MISC"])
+        print(f"MISC: public pure={len(public['MISC'])}")
     misc.sort(key=lambda entry: (entry[1], entry[0]))
     misc_proxies = [entry[2] for entry in misc[:20]]
     misc_written = False
@@ -659,6 +857,9 @@ def main():
         known = {entry[2]["server"] for entry in sea}
         sea.extend(e for e in entries if e[2]["server"] not in known)
         print(f"SEA {cc}: pure={len(entries)}")
+    if public.get("SEA"):
+        merge_extra(sea, public["SEA"])
+        print(f"SEA: public pure={len(public['SEA'])}")
     sea.sort(key=lambda entry: (entry[1], entry[0]))
     sea_proxies = [entry[2] for entry in sea[:20]]
     sea_written = False

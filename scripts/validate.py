@@ -6,10 +6,11 @@ import yaml
 
 REQUIRED = ("name", "type", "server", "port")
 # freesub-v2 candidates are ss/trojan/vless/vmess, not OpenVPN; each
-# type must carry its own credential field.
+# type must carry its own credential field. solproxy/monosans public
+# landing nodes are plain http/socks5 with no required credential.
 CREDENTIAL = {"openvpn": ("proto", "ca"), "ss": ("cipher", "password"),
               "trojan": ("password",), "vless": ("uuid",),
-              "vmess": ("uuid",)}
+              "vmess": ("uuid",), "http": (), "socks5": ()}
 
 
 def main(paths):
