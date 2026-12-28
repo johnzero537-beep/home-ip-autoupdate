@@ -1,12 +1,13 @@
-# Auto-generated pure residential pool. country=MISC nodes=3 source=github-mirror generated_at=2026-12-28T14:19:51Z
+# Auto-generated pure residential pool. country=MISC nodes=3 source=github-mirror generated_at=2026-12-28T15:57:44Z
 proxies:
+- name: BG纯净72-mono-8262-x79-124-88-105
+  type: socks5
+  server: 79.124.88.105
+  port: 1080
+  udp: true
 - name: PL纯净97-sol-672a-x217-96-36-36
   type: http
   server: 217.96.36.36
-  port: 443
-- name: PL纯净92-sol-22e3-x193-176-40-122
-  type: http
-  server: 193.176.40.123
   port: 443
 - name: IN纯净96-sol-efc8-x161-248-65-17
   type: http
