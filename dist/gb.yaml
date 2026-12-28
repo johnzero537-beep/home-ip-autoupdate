@@ -1,14 +1,13 @@
-# Auto-generated pure residential pool. country=GB nodes=3 source=github-mirror generated_at=2026-12-28T04:06:57Z
+# Auto-generated pure residential pool. country=GB nodes=3 source=github-mirror generated_at=2026-12-28T05:18:55Z
 proxies:
-- name: GB纯净72-pvl2778921-0ea1
+- name: GB纯净78-pvl1799249-66f0
   type: openvpn
-  server: 185.138.198.230
-  port: 1996
+  server: 149.13.213.68
+  port: 1287
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
-  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -168,14 +167,15 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: GB纯净78-pvl1799249-66f0
+- name: GB纯净72-pvl2778921-0ea1
   type: openvpn
-  server: 149.13.213.68
-  port: 1287
+  server: 185.138.198.230
+  port: 1996
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
