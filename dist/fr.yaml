@@ -1,8 +1,12 @@
-# Auto-generated pure residential pool. country=FR nodes=2 source=github-mirror generated_at=2026-12-28T07:39:14Z
+# Auto-generated pure residential pool. country=FR nodes=3 source=vpngate-official generated_at=2026-12-28T09:13:14Z
 proxies:
 - name: FR纯净94-sol-5122-x185-210-108-69
   type: http
   server: 130.180.211.56
+  port: 443
+- name: FR纯净72-sol-68e6-x82-66-235-221
+  type: http
+  server: 82.66.235.221
   port: 443
 - name: FR纯净72-sol-01ff-x80-15-99-54
   type: http
