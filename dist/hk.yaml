@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=HK nodes=3 source=github-mirror generated_at=2026-12-28T19:54:37Z
+# Auto-generated pure residential pool. country=HK nodes=3 source=github-mirror generated_at=2026-12-28T20:51:32Z
 proxies:
 - name: HK纯净68-pvl1876007-c539
   type: openvpn
