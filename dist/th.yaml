@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-28T01:20:37Z
+# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-28T02:58:06Z
 proxies:
 - name: TH纯净96-mono-b962-x1-20-168-35
   type: http
