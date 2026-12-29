@@ -1,31 +1,14 @@
-# Auto-generated pure residential pool. country=SEA nodes=7 source=github-mirror generated_at=2026-12-29T04:08:39Z
+# Auto-generated pure residential pool. country=SEA nodes=3 source=github-mirror generated_at=2026-12-29T05:57:45Z
 proxies:
-- name: ID纯净72-mono-a383-x103-176-97-202
+- name: ID纯净78-mono-1784-x157-15-1-179
   type: http
-  server: 103.176.97.202
+  server: 157.15.1.188
+  port: 8080
+- name: ID纯净91-mono-cee6-x103-176-96-156
+  type: http
+  server: 103.176.96.131
   port: 8082
-- name: ID纯净96-mono-fd3d-x27-50-29-90
+- name: PH纯净78-mono-2579-x192-133-66-173
   type: http
-  server: 27.50.29.90
-  port: 8080
-- name: ID纯净78-mono-b453-x103-251-8-54
-  type: http
-  server: 103.156.75.246
-  port: 8181
-- name: ID纯净78-mono-dc9b-x160-25-155-1
-  type: http
-  server: 160.25.155.85
-  port: 8080
-- name: VN纯净80-mono-60c7-x123-20-131-191
-  type: http
-  server: 123.20.131.191
-  port: 8080
-- name: ID纯净78-mono-3ffd-x103-172-121-115
-  type: http
-  server: 103.172.120.94
-  port: 8080
-- name: VN纯净76-mono-552b-x116-111-166-32
-  type: socks5
-  server: 116.111.166.32
-  port: 1080
-  udp: true
+  server: 192.133.66.173
+  port: 8081
