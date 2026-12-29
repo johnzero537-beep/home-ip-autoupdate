@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-29T22:44:51Z
+# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-29T23:45:22Z
 proxies:
 - name: TH纯净97-vpn701215762-c701
   type: openvpn

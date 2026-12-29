@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=JP nodes=17 source=github-mirror generated_at=2026-12-29T22:44:51Z
+# Auto-generated pure residential pool. country=JP nodes=17 source=github-mirror generated_at=2026-12-29T23:45:22Z
 proxies:
 - name: JP纯净72-vpn394617287-5cb6
   type: openvpn
