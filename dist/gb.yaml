@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2026-12-29T09:59:31Z
+# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2026-12-29T10:58:50Z
 proxies:
 - name: GB纯净78-pvl1799249-66f0
   type: openvpn
