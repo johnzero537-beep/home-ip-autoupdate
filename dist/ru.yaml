@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=RU nodes=2 source=github-mirror generated_at=2026-12-30T22:49:32Z
+# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-30T23:45:12Z
 proxies:
 - name: RU纯净72-pvl1238238-3cc7
   type: openvpn
@@ -167,8 +167,3 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: RU纯净78-mono-386f-x82-140-98-118
-  type: socks5
-  server: 82.196.69.34
-  port: 1080
-  udp: true
