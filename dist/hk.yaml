@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=HK nodes=2 source=github-mirror generated_at=2026-12-30T01:11:01Z
+# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-30T02:08:54Z
 proxies:
 - name: HK纯净68-pvl1876007-c539
   type: openvpn
@@ -167,8 +167,3 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: HK纯净74-mono-fae5-x103-214-41-28
-  type: socks5
-  server: 61.142.113.42
-  port: 6666
-  udp: true
