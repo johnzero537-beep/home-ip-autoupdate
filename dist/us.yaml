@@ -1,22 +1,13 @@
-# Auto-generated pure residential pool. country=US nodes=5 source=github-mirror generated_at=2026-12-30T07:18:01Z
+# Auto-generated pure residential pool. country=US nodes=7 source=github-mirror generated_at=2026-12-30T08:58:42Z
 proxies:
-- name: US纯净96-sol-fc2f-x74-103-66-2
-  type: http
-  server: 74.103.66.18
-  port: 443
-- name: US纯净96-sol-7ab5-x70-91-247-162
-  type: http
-  server: 70.91.247.164
-  port: 8443
-- name: US纯净81-pvl81933-3d5e
+- name: US纯净95-pvl910355-827c
   type: openvpn
-  server: 66.8.236.243
-  port: 1556
+  server: 76.91.148.144
+  port: 1810
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
-  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -176,10 +167,27 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: US纯净64-mono-b426-x207-177-122-144
+- name: US纯净96-sol-fc2f-x74-103-66-2
   type: http
-  server: 207.177.122.144
-  port: 8080
+  server: 74.103.66.18
+  port: 443
+- name: US纯净96-sol-7ab5-x70-91-247-162
+  type: http
+  server: 70.91.247.164
+  port: 8443
+- name: US纯净64-mono-619a-x69-27-128-209
+  type: socks5
+  server: 206.246.26.65
+  port: 1080
+  udp: true
+- name: US纯净64-mono-c637-x23-177-184-175
+  type: http
+  server: 23.177.184.175
+  port: 3128
+- name: US纯净96-sol-a28f-x50-76-211-250
+  type: http
+  server: 50.76.211.251
+  port: 8090
 - name: US纯净72-sol-eaf2-x107-91-88-249
   type: http
   server: 107.91.88.249
