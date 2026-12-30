@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=8 source=github-mirror generated_at=2026-12-30T09:57:04Z
+# Auto-generated pure residential pool. country=MISC nodes=7 source=github-mirror generated_at=2026-12-30T10:54:44Z
 proxies:
 - name: NL纯净78-pvl1770963-c84f
   type: openvpn
@@ -502,10 +502,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: IE纯净97-pvl122176-cb2d
+- name: AU纯净95-pvl857286-dc9a
   type: openvpn
-  server: 93.107.119.178
-  port: 1866
+  server: 157.211.33.96
+  port: 1580
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -669,10 +669,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: ES纯净97-mono-6fb7-x194-224-186-252
+- name: CR纯净78-sol-1a24-x201-202-103-10
   type: http
-  server: 194.224.186.253
-  port: 8000
+  server: 190.211.102.2
+  port: 443
 - name: PL纯净97-sol-672a-x217-96-36-36
   type: http
   server: 217.96.36.36
@@ -681,7 +681,3 @@ proxies:
   type: http
   server: 193.176.40.123
   port: 443
-- name: EG纯净78-sol-eadd-x41-33-203-230
-  type: http
-  server: 41.33.203.238
-  port: 1975
