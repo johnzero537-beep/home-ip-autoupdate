@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=SEA nodes=13 source=github-mirror generated_at=2026-12-30T16:55:54Z
+# Auto-generated pure residential pool. country=SEA nodes=11 source=github-mirror generated_at=2026-12-30T17:52:07Z
 proxies:
-- name: VN纯净80-vpn952129434-4782
+- name: VN纯净80-vpn182757269-5890
   type: openvpn
-  server: 58.186.211.14
-  port: 1878
+  server: 42.119.207.65
+  port: 1443
   proto: tcp
   udp: true
   username: vpn
@@ -529,39 +529,32 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: ID纯净78-mono-ce2b-x160-20-128-23
+- name: ID纯净78-mono-93cd-x160-250-226-157
   type: http
-  server: 160.20.128.239
+  server: 160.250.226.157
+  port: 8082
+- name: ID纯净78-mono-4d8e-x150-107-104-160
+  type: http
+  server: 103.172.42.111
+  port: 1111
+- name: ID纯净78-mono-9ef9-x103-23-196-22
+  type: http
+  server: 103.154.178.192
+  port: 8097
+- name: ID纯净96-mono-e3db-x113-11-179-139
+  type: http
+  server: 113.11.179.139
+  port: 8080
+- name: ID纯净95-mono-3617-x103-172-71-246
+  type: http
+  server: 103.172.71.125
+  port: 9191
+- name: PH纯净78-mono-9050-x103-25-220-238
+  type: http
+  server: 103.25.220.246
+  port: 8086
+- name: KH纯净64-mono-0103-x96-9-88-28
+  type: socks5
+  server: 96.9.88.28
   port: 1080
-- name: ID纯净68-mono-c57c-x160-22-207-163
-  type: http
-  server: 160.22.207.163
-  port: 8082
-- name: ID纯净78-mono-4658-x124-40-252-114
-  type: http
-  server: 103.169.232.138
-  port: 8080
-- name: ID纯净78-mono-a60b-x160-25-222-64
-  type: http
-  server: 160.25.222.205
-  port: 8181
-- name: ID纯净97-mono-df03-x180-245-19-111
-  type: http
-  server: 103.220.45.207
-  port: 8080
-- name: PH纯净97-mono-a0e1-x49-148-107-83
-  type: http
-  server: 180.190.204.117
-  port: 8080
-- name: ID纯净74-mono-37e8-x165-99-154-67
-  type: http
-  server: 103.159.96.158
-  port: 3127
-- name: PH纯净97-mono-58ac-x49-149-23-25
-  type: http
-  server: 103.174.12.240
-  port: 8082
-- name: MY纯净92-sol-91a9-x103-130-149-83
-  type: http
-  server: 58.26.247.226
-  port: 443
+  udp: true
