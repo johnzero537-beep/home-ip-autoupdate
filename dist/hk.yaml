@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-30T19:56:28Z
+# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2026-12-30T20:52:35Z
 proxies:
 - name: HK纯净88-freesub-3649-x42-200-230-114
   type: vless
