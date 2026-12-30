@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-30T05:59:29Z
+# Auto-generated pure residential pool. country=TW nodes=2 source=github-mirror generated_at=2026-12-30T07:18:01Z
 proxies:
 - name: TW纯净75-freesub-be43-x111-252-183-137
   type: trojan
@@ -8,3 +8,7 @@ proxies:
   sni: iikk.j7qe.47mb.a.rros.cc
   skip-cert-verify: true
   udp: true
+- name: TW纯净64-mono-a300-x114-34-145-135
+  type: http
+  server: 114.34.145.135
+  port: 8080
