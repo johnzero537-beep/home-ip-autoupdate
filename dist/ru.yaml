@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=RU nodes=2 source=github-mirror generated_at=2026-12-30T18:59:34Z
+# Auto-generated pure residential pool. country=RU nodes=3 source=github-mirror generated_at=2026-12-30T19:56:28Z
 proxies:
 - name: RU纯净91-pvl1062282-7400
   type: openvpn
@@ -334,3 +334,7 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
+- name: RU纯净78-mono-0445-x92-124-222-138
+  type: http
+  server: 92.124.222.138
+  port: 81
