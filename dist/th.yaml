@@ -1,10 +1,6 @@
-# Auto-generated pure residential pool. country=TH nodes=2 source=github-mirror generated_at=2026-12-30T04:00:54Z
+# Auto-generated pure residential pool. country=TH nodes=1 source=github-mirror generated_at=2026-12-30T05:05:14Z
 proxies:
-- name: TH纯净96-sol-004b-x223-206-5-28
-  type: http
-  server: 223.206.5.28
-  port: 8080
-- name: TH纯净96-sol-2cb9-x223-206-50-235
+- name: TH纯净96-mono-2cb9-x223-206-50-235
   type: http
   server: 223.206.50.235
   port: 8080
