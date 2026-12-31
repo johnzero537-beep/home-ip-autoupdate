@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-30T23:45:12Z
+# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-31T01:07:49Z
 proxies:
-- name: RU纯净72-pvl1238238-3cc7
+- name: RU纯净91-pvl1062282-7400
   type: openvpn
-  server: 5.206.37.107
-  port: 1720
+  server: 188.243.164.77
+  port: 1687
   proto: tcp
   udp: true
   cipher: AES-128-CBC

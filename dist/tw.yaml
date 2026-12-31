@@ -1,6 +1,6 @@
-# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-30T23:45:12Z
+# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-31T01:07:49Z
 proxies:
-- name: TW纯净75-freesub-be43-x111-252-183-137
+- name: TW纯净89-freesub-be23-x111-252-178-159
   type: trojan
   server: iikk.j7qe.47mb.a.rros.cc
   port: 9444

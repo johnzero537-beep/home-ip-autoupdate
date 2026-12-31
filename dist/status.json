@@ -1,31 +1,29 @@
 {
-  "generated_at": "2026-12-30T23:45:12Z",
+  "generated_at": "2026-12-31T01:07:49Z",
   "source": "github-mirror",
-  "source_fetched_at": "2026-12-30T23:29:45.928Z",
+  "source_fetched_at": "2026-12-31T00:59:45.941Z",
   "max_risk": 36,
   "public_sources": {
-    "FR": 2,
+    "FR": 1,
     "KR": 2,
-    "MISC": 5,
-    "SEA": 7,
-    "US": 5
+    "MISC": 4,
+    "SEA": 13,
+    "US": 6
   },
   "countries": {
     "JP": {
-      "candidates": 46,
-      "pure": 18,
-      "published": 18,
+      "candidates": 33,
+      "pure": 17,
+      "published": 17,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        2,
-        2,
-        10,
-        28,
-        2,
         28,
         1,
+        2,
         28,
+        28,
+        2,
         36,
         10,
         2,
@@ -35,48 +33,55 @@
         28,
         28,
         2,
+        1,
         1
       ]
     },
     "KR": {
-      "candidates": 25,
-      "pure": 18,
-      "published": 18,
+      "candidates": 28,
+      "pure": 27,
+      "published": 20,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        13,
-        6,
-        28,
-        28,
-        28,
-        28,
         6,
         6,
+        28,
+        28,
+        6,
+        28,
         28,
         14,
-        6,
         28,
+        28,
+        36,
         6,
         6,
         14,
+        28,
+        28,
         6,
+        28,
         6,
-        13
+        14
       ]
     },
     "US": {
-      "candidates": 1,
-      "pure": 5,
-      "published": 5,
+      "candidates": 3,
+      "pure": 9,
+      "published": 9,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
+        26,
+        4,
         4,
         4,
         22,
-        4,
-        5
+        36,
+        5,
+        28,
+        36
       ]
     },
     "RU": {
@@ -86,7 +91,7 @@
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        28
+        9
       ]
     },
     "GB": {
@@ -101,50 +106,46 @@
     },
     "FR": {
       "candidates": 0,
-      "pure": 2,
-      "published": 2,
+      "pure": 1,
+      "published": 1,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        6,
-        28
+        6
       ]
     },
     "TH": {
-      "candidates": 0,
-      "pure": 7,
-      "published": 7,
+      "candidates": 1,
+      "pure": 3,
+      "published": 3,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
         4,
         3,
-        4,
-        3,
-        4,
-        18,
-        28
+        4
       ]
     },
     "HK": {
       "candidates": 0,
-      "pure": 2,
-      "published": 2,
+      "pure": 3,
+      "published": 3,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
         12,
-        32
+        32,
+        12
       ]
     },
     "TW": {
       "candidates": 0,
-      "pure": 0,
+      "pure": 1,
       "published": 1,
       "kept_previous": false,
-      "revalidated_previous": true,
+      "revalidated_previous": false,
       "risks": [
-        25
+        11
       ]
     },
     "MISC": {
@@ -154,40 +155,49 @@
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        28,
-        6,
+        22,
+        5,
+        4,
         33,
         3,
-        22,
         8
       ],
       "members": [
-        "CA",
-        "CR",
+        "AU",
+        "HU",
         "IN",
+        "NL",
         "PL"
       ]
     },
     "SEA": {
       "candidates": 9,
-      "pure": 8,
-      "published": 8,
+      "pure": 14,
+      "published": 14,
       "kept_previous": false,
       "revalidated_previous": false,
       "risks": [
-        17,
+        20,
         22,
-        36,
-        28,
+        26,
+        22,
+        22,
+        22,
+        22,
+        22,
         3,
+        22,
         3,
         8,
-        22
+        36,
+        8
       ],
       "members": [
         "ID",
+        "KH",
         "MY",
-        "PH"
+        "PH",
+        "VN"
       ]
     }
   }
