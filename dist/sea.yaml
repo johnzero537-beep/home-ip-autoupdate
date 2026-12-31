@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=SEA nodes=7 source=github-mirror generated_at=2026-12-31T16:57:19Z
+# Auto-generated pure residential pool. country=SEA nodes=14 source=github-mirror generated_at=2026-12-31T17:52:54Z
 proxies:
 - name: VN纯净72-pvl946385-77ae
   type: openvpn
@@ -168,10 +168,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: ID纯净83-pvl22265904-334d
+- name: VN纯净94-pvl22282114-9f1c
   type: openvpn
-  server: 118.137.3.200
-  port: 1643
+  server: 118.69.61.81
+  port: 1975
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -335,23 +335,52 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: ID纯净91-mono-aa19-x103-176-97-27
+- name: PH纯净78-mono-ac5a-x49-157-158-20
   type: http
-  server: 103.176.96.91
+  server: 152.32.83.253
   port: 8081
-- name: ID纯净74-mono-e9a8-x160-22-206-102
+- name: ID纯净91-mono-6b15-x103-176-96-226
   type: http
-  server: 160.22.207.13
+  server: 103.176.96.131
   port: 8082
-- name: ID纯净78-mono-8a9c-x112-78-34-254
+- name: ID纯净78-mono-d13a-x103-203-234-248
   type: http
-  server: 103.255.243.57
+  server: 103.217.224.29
+  port: 8089
+- name: ID纯净78-mono-caad-x103-124-137-241
+  type: http
+  server: 103.131.19.29
+  port: 8013
+- name: ID纯净78-mono-7a2a-x103-101-219-114
+  type: http
+  server: 103.101.219.118
   port: 8080
-- name: ID纯净72-mono-94ee-x103-179-252-174
+- name: ID纯净78-mono-046a-x202-51-197-49
   type: http
-  server: 103.179.252.170
-  port: 3127
-- name: PH纯净78-mono-0f20-x180-191-140-205
+  server: 165.99.151.120
+  port: 10001
+- name: VN纯净80-mono-c74d-x123-20-216-22
   type: http
-  server: 120.28.76.192
-  port: 8082
+  server: 123.20.216.22
+  port: 8080
+- name: ID纯净78-mono-9446-x103-76-148-61
+  type: http
+  server: 103.122.0.162
+  port: 8181
+- name: VN纯净64-mono-6637-x14-248-84-147
+  type: socks5
+  server: 101.99.23.101
+  port: 1080
+  udp: true
+- name: PH纯净64-mono-4dbe-x180-191-232-116
+  type: http
+  server: 180.190.81.126
+  port: 5050
+- name: PH纯净96-mono-5ba2-x203-177-237-130
+  type: http
+  server: 120.28.168.252
+  port: 5050
+- name: PH纯净74-mono-2001-x126-209-107-14
+  type: http
+  server: 126.209.107.11
+  port: 8080
