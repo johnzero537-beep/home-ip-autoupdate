@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=HK nodes=2 source=github-mirror generated_at=2026-12-31T19:51:19Z
+# Auto-generated pure residential pool. country=HK nodes=2 source=github-mirror generated_at=2026-12-31T20:50:18Z
 proxies:
 - name: HK纯净74-mono-2218-x210-176-114-164
   type: http
