@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=MISC nodes=6 source=github-mirror generated_at=2026-12-31T01:07:49Z
+# Auto-generated pure residential pool. country=MISC nodes=7 source=github-mirror generated_at=2026-12-31T02:06:58Z
 proxies:
 - name: NL纯净78-pvl1770963-c84f
   type: openvpn
@@ -335,9 +335,9 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: HU纯净96-mono-b173-x78-131-59-191
+- name: IN纯净94-mono-8764-x110-173-190-153
   type: http
-  server: 78.131.59.191
+  server: 110.173.190.153
   port: 8080
 - name: IN纯净67-mono-4076-x183-87-218-138
   type: http
@@ -346,6 +346,10 @@ proxies:
 - name: PL纯净97-sol-672a-x217-96-36-36
   type: http
   server: 217.96.36.36
+  port: 443
+- name: CR纯净78-sol-1a24-x201-202-103-10
+  type: http
+  server: 190.211.102.2
   port: 443
 - name: PL纯净92-sol-22e3-x193-176-40-122
   type: http
