@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=TH nodes=3 source=github-mirror generated_at=2026-12-31T21:46:05Z
+# Auto-generated pure residential pool. country=TH nodes=3 source=github-mirror generated_at=2026-12-31T23:44:09Z
 proxies:
-- name: TH纯净97-vpn422139168-acfb
+- name: TH纯净96-vpn959599785-5711
   type: openvpn
-  server: 58.136.199.67
-  port: 1872
+  server: 101.108.68.205
+  port: 1316
   proto: tcp
   udp: true
   username: vpn
@@ -195,10 +195,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: TH纯净96-pvl22249206-bdfa
+- name: TH纯净97-pvl22249251-fd04
   type: openvpn
-  server: 223.204.201.236
-  port: 1795
+  server: 58.136.1.171
+  port: 1276
   proto: tcp
   udp: true
   cipher: AES-128-CBC
