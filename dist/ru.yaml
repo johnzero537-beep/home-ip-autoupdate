@@ -1,5 +1,9 @@
-# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-31T13:03:35Z
+# Auto-generated pure residential pool. country=RU nodes=2 source=github-mirror generated_at=2026-12-31T14:06:57Z
 proxies:
+- name: RU纯净78-mono-0445-x92-124-222-138
+  type: http
+  server: 92.124.222.138
+  port: 81
 - name: RU纯净64-mono-6929-x83-219-139-116
   type: http
   server: 109.237.1.74
