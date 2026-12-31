@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-31T02:59:03Z
+# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2026-12-31T04:00:03Z
 proxies:
 - name: RU纯净78-mono-386f-x82-140-98-118
   type: socks5
