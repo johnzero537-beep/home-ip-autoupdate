@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-31T09:57:12Z
+# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2026-12-31T10:55:45Z
 proxies:
 - name: TW纯净75-freesub-8e8a-x1-165-0-22
   type: vless
