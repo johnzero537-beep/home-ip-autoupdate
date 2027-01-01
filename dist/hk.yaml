@@ -1,5 +1,31 @@
-# Auto-generated pure residential pool. country=HK nodes=1 source=github-mirror generated_at=2027-01-01T14:57:02Z
+# Auto-generated pure residential pool. country=HK nodes=3 source=github-mirror generated_at=2027-01-01T15:55:43Z
 proxies:
+- name: HK纯净88-freesub-3649-x42-200-230-114
+  type: vless
+  server: 42.200.230.114
+  port: 443
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  tls: true
+  servername: fastcdn.hoyoverse.com
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  reality-opts:
+    public-key: 9yekigKaUTSYpxtiZ0LFCP7Axfy9s-TCHhX4wY0lZGA
+    short-id: f3d8f175622f37
+  udp: true
+- name: HK纯净88-freesub-5673-x209-9-201-184
+  type: vless
+  server: 209.9.201.184
+  port: 443
+  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
+  tls: true
+  servername: fastcdn.hoyoverse.com
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  reality-opts:
+    public-key: k3nlGRWkGBxBsj97xuUU2n50Z2tcSpwVwp343h-6f3A
+    short-id: e9d638b375f67e5b
+  udp: true
 - name: HK纯净68-pvl1876007-c539
   type: openvpn
   server: 113.28.199.46
