@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2027-01-01T18:56:45Z
+# Auto-generated pure residential pool. country=RU nodes=1 source=github-mirror generated_at=2027-01-01T19:52:12Z
 proxies:
 - name: RU纯净72-pvl2027688-8b3a
   type: openvpn
