@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=SEA nodes=5 source=github-mirror generated_at=2027-01-01T08:58:47Z
+# Auto-generated pure residential pool. country=SEA nodes=9 source=github-mirror generated_at=2027-01-01T09:56:51Z
 proxies:
-- name: VN纯净92-vpn902597428-ae90
+- name: VN纯净80-vpn222608620-afad
   type: openvpn
-  server: 171.241.127.165
-  port: 995
+  server: 118.71.40.86
+  port: 1934
   proto: tcp
   udp: true
   username: vpn
@@ -28,19 +28,36 @@ proxies:
     \n-----END CERTIFICATE-----"
   key: "-----BEGIN RSA PRIVATE KEY-----\r\nMIIEpAIBAAKCAQEA5h2lgQQYUjwoKYJbzVZA5VcIGd5otPc/qZRMt0KItCFA0s9R\r\nwReNVa9fDRFLRBhcITOlv3FBcW3E8h1Us7RD4W8GmJe8zapJnLsD39OSMRCzZJnc\r\nzW4OCH1PZRZWKqDtjlNca9AF8a65jTmlDxCQCjntLIWk5OLLVkFt9/tScc1GDtci\r\n55ofhaNAYMPiH7V8+1g66pGHXAoWK6AQVH67XCKJnGB5nlQ+HsMYPV/O49Ld91ZN\r\n/2tHkcaLLyNtywxVPRSsRh480jju0fcCsv6hp/0yXnTB//mWutBGpdUlIbwiITbA\r\nmrsbYnjigRvnPqX1RNJUbi9Fp6C2c/HIFJGDywIDAQABAoIBAERV7X5AvxA8uRiK\r\nk8SIpsD0dX1pJOMIwakUVyvc4EfN0DhKRNb4rYoSiEGTLyzLpyBc/A28Dlkm5eOY\r\nfjzXfYkGtYi/Ftxkg3O9vcrMQ4+6i+uGHaIL2rL+s4MrfO8v1xv6+Wky33EEGCou\r\nQiwVGRFQXnRoQ62NBCFbUNLhmXwdj1akZzLU4p5R4zA3QhdxwEIatVLt0+7owLQ3\r\nlP8sfXhppPOXjTqMD4QkYwzPAa8/zF7acn4kryrUP7Q6PAfd0zEVqNy9ZCZ9ffho\r\nzXedFj486IFoc5gnTp2N6jsnVj4LCGIhlVHlYGozKKFqJcQVGsHCqq1oz2zjW6LS\r\noRYIHgECgYEA8zZrkCwNYSXJuODJ3m/hOLVxcxgJuwXoiErWd0E42vPanjjVMhnt\r\nKY5l8qGMJ6FhK9LYx2qCrf/E0XtUAZ2wVq3ORTyGnsMWre9tLYs55X+ZN10Tc75z\r\n4hacbU0hqKN1HiDmsMRY3/2NaZHoy7MKnwJJBaG48l9CCTlVwMHocIECgYEA8jby\r\ndGjxTH+6XHWNizb5SRbZxAnyEeJeRwTMh0gGzwGPpH/sZYGzyu0SySXWCnZh3Rgq\r\
     \n5uLlNxtrXrljZlyi2nQdQgsq2YrWUs0+zgU+22uQsZpSAftmhVrtvet6MjVjbByY\r\nDADciEVUdJYIXk+qnFUJyeroLIkTj7WYKZ6RjksCgYBoCFIwRDeg42oK89RFmnOr\r\nLymNAq4+2oMhsWlVb4ejWIWeAk9nc+GXUfrXszRhS01mUnU5r5ygUvRcarV/T3U7\r\nTnMZ+I7Y4DgWRIDd51znhxIBtYV5j/C/t85HjqOkH+8b6RTkbchaX3mau7fpUfds\r\nFq0nhIq42fhEO8srfYYwgQKBgQCyhi1N/8taRwpk+3/IDEzQwjbfdzUkWWSDk9Xs\r\nH/pkuRHWfTMP3flWqEYgW/LW40peW2HDq5imdV8+AgZxe/XMbaji9Lgwf1RY005n\r\nKxaZQz7yqHupWlLGF68DPHxkZVVSagDnV/sztWX6SFsCqFVnxIXifXGC4cW5Nm9g\r\nva8q4QKBgQCEhLVeUfdwKvkZ94g/GFz731Z2hrdVhgMZaU/u6t0V95+YezPNCQZB\r\nwmE9Mmlbq1emDeROivjCfoGhR3kZXW1pTKlLh6ZMUQUOpptdXva8XxfoqQwa3enA\r\nM7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==\r\n-----END RSA PRIVATE KEY-----"
-- name: ID纯净91-mono-598f-x138-252-17-42
+- name: ID纯净74-mono-88b3-x160-22-206-102
   type: http
-  server: 138.252.17.19
-  port: 3128
-- name: ID纯净78-mono-518d-x103-176-97-184
-  type: http
-  server: 103.176.96.92
+  server: 160.22.207.180
   port: 8082
-- name: ID纯净78-mono-ef62-x103-189-110-184
+- name: ID纯净83-mono-7f8b-x110-138-114-50
   type: http
-  server: 103.189.110.50
-  port: 8082
-- name: ID纯净78-mono-b32d-x103-154-178-30
+  server: 180.211.93.110
+  port: 8080
+- name: ID纯净91-mono-0f4f-x157-20-205-249
   type: http
-  server: 103.154.178.109
+  server: 157.20.204.25
   port: 3125
+- name: PH纯净78-mono-4d76-x180-191-138-169
+  type: http
+  server: 58.69.119.69
+  port: 8080
+- name: VN纯净76-mono-552b-x116-111-166-32
+  type: socks5
+  server: 116.111.166.32
+  port: 1080
+  udp: true
+- name: PH纯净92-mono-b006-x103-25-220-116
+  type: http
+  server: 103.25.220.10
+  port: 8081
+- name: ID纯净64-mono-143c-x202-146-244-238
+  type: http
+  server: 202.146.228.252
+  port: 8088
+- name: ID纯净78-mono-b1b9-x103-80-98-137
+  type: http
+  server: 103.80.98.137
+  port: 8080
