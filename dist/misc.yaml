@@ -1,13 +1,14 @@
-# Auto-generated pure residential pool. country=MISC nodes=6 source=github-mirror generated_at=2027-01-02T02:55:00Z
+# Auto-generated pure residential pool. country=MISC nodes=3 source=github-mirror generated_at=2027-01-02T03:55:41Z
 proxies:
-- name: BG纯净78-pvl210199-6274
+- name: NL纯净78-pvl1770963-c84f
   type: openvpn
-  server: 78.130.202.150
-  port: 1491
+  server: 83.82.140.109
+  port: 1809
   proto: tcp
   udp: true
   cipher: AES-128-CBC
   data-ciphers:
+  - AES-128-GCM
   - AES-128-CBC
   data-ciphers-fallback: AES-128-CBC
   auth: SHA1
@@ -167,10 +168,10 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: IN纯净83-pvl22653829-7698
+- name: PT纯净96-pvl248425-b538
   type: openvpn
-  server: 115.97.244.95
-  port: 1612
+  server: 89.115.0.129
+  port: 1589
   proto: tcp
   udp: true
   cipher: AES-128-CBC
@@ -501,17 +502,3 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: IN纯净83-mono-6a55-x122-166-68-181
-  type: socks5
-  server: 106.51.80.113
-  port: 1080
-  udp: true
-- name: ZA纯净78-mono-dba1-x102-208-15-116
-  type: http
-  server: 102.222.240.10
-  port: 9999
-- name: HU纯净96-mono-f0bd-x178-164-155-92
-  type: socks5
-  server: 178.164.155.92
-  port: 1080
-  udp: true
