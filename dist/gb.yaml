@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2027-01-02T15:42:09Z
+# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2027-01-02T16:46:05Z
 proxies:
-- name: GB纯净97-pvl22373826-6e7e
+- name: GB纯净96-pvl1799249-66f0
   type: openvpn
-  server: 46.64.38.241
-  port: 1231
+  server: 149.13.213.68
+  port: 1287
   proto: tcp
   udp: true
   cipher: AES-128-CBC
