@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=TW nodes=2 source=github-mirror generated_at=2027-01-02T12:56:51Z
+# Auto-generated pure residential pool. country=TW nodes=1 source=github-mirror generated_at=2027-01-02T13:52:30Z
 proxies:
 - name: TW纯净89-freesub-aba3-x111-252-178-159
   type: vless
@@ -12,17 +12,4 @@ proxies:
   reality-opts:
     public-key: 5m097eI1NG5Dp1moupuIcsLaBKUJt9EQfk_nW0Qn51I
     short-id: 67e88077ab331caa
-  udp: true
-- name: TW纯净75-freesub-8e8a-x1-165-0-22
-  type: vless
-  server: ercefigyhlynzpzaax.ffssslsonline.buzz
-  port: 443
-  uuid: 6fd67056-b936-4e7c-bf43-fc4b69c965d8
-  tls: true
-  servername: fastcdn.hoyoverse.com
-  flow: xtls-rprx-vision
-  client-fingerprint: ios
-  reality-opts:
-    public-key: zgkTzXOw0NXuaQVKrsWDyMf63cnJ8vuXSctDRDWIYxg
-    short-id: 586d97f1697041
   udp: true
