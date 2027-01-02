@@ -1,4 +1,4 @@
-# Auto-generated pure residential pool. country=GB nodes=2 source=github-mirror generated_at=2027-01-02T04:55:03Z
+# Auto-generated pure residential pool. country=GB nodes=1 source=github-mirror generated_at=2027-01-02T05:50:42Z
 proxies:
 - name: GB纯净96-pvl1799249-66f0
   type: openvpn
@@ -167,7 +167,3 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: GB纯净75-mono-c983-x86-183-146-4
-  type: http
-  server: 86.183.146.4
-  port: 80
