@@ -1,9 +1,9 @@
-# Auto-generated pure residential pool. country=SEA nodes=5 source=github-mirror generated_at=2027-01-01T23:43:34Z
+# Auto-generated pure residential pool. country=SEA nodes=5 source=github-mirror generated_at=2027-01-02T01:07:55Z
 proxies:
-- name: VN纯净72-vpn717907557-e802
+- name: VN纯净80-vpn182757269-5890
   type: openvpn
-  server: 113.190.254.210
-  port: 1561
+  server: 42.119.207.65
+  port: 1443
   proto: tcp
   udp: true
   username: vpn
@@ -195,16 +195,16 @@ proxies:
     M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
 
     -----END RSA PRIVATE KEY-----'
-- name: PH纯净97-mono-1f48-x49-145-124-142
+- name: PH纯净97-mono-3e95-x180-195-43-101
   type: http
-  server: 120.28.168.252
-  port: 5050
-- name: ID纯净92-mono-1bb3-x101-0-7-71
+  server: 119.93.69.83
+  port: 8081
+- name: ID纯净78-mono-0caf-x103-142-255-36
   type: socks5
-  server: 101.0.4.241
+  server: 103.142.255.32
   port: 1080
   udp: true
-- name: ID纯净78-sol-7ad3-x202-152-198-29
+- name: ID纯净98-mono-557f-x179-65-207-17
   type: http
-  server: 103.3.59.208
-  port: 8080
+  server: 103.72.89.33
+  port: 8097
